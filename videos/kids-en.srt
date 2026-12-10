@@ -1,0 +1,251 @@
+1
+00:00:01,713 --> 00:00:02,313
+Hi!
+
+2
+00:00:02,413 --> 00:00:08,599
+Today, we're going to control a micro:bit from the computer, without a single wire, using the Playground!
+
+3
+00:00:10,480 --> 00:00:12,030
+This is the micro:bit.
+
+4
+00:00:12,118 --> 00:00:13,705
+It's a tiny computer.
+
+5
+00:00:13,818 --> 00:00:21,655
+It has twenty-five lights, two buttons, and lots of senses, just like you: it can feel heat, light, sound, and movement.
+
+6
+00:00:21,767 --> 00:00:24,855
+You need version two, the one with a microphone.
+
+7
+00:00:26,724 --> 00:00:28,386
+But how does it talk to the computer?
+
+8
+00:00:28,499 --> 00:00:29,624
+With Bluetooth!
+
+9
+00:00:29,724 --> 00:00:33,162
+These are invisible radio waves, like a walkie-talkie.
+
+10
+00:00:33,286 --> 00:00:37,749
+The micro:bit sends what it feels, and the computer answers with orders.
+
+11
+00:00:37,862 --> 00:00:40,449
+Both ways, and without any wire!
+
+12
+00:00:42,320 --> 00:00:45,783
+A grown-up has already put the right program on the micro:bit.
+
+13
+00:00:45,895 --> 00:00:48,282
+When it's ready, it shows a cross.
+
+14
+00:00:48,382 --> 00:00:53,958
+Open the Playground in Chrome or Edge, click Connect, and pick your micro:bit from the list.
+
+15
+00:00:54,070 --> 00:00:56,920
+The cross turns into a tick: you're connected!
+
+16
+00:00:58,830 --> 00:01:00,792
+First tab: Controls.
+
+17
+00:01:00,905 --> 00:01:05,204
+Type a message, click Send, and it scrolls across the lights!
+
+18
+00:01:05,292 --> 00:01:11,567
+You can also draw on the LEDs, show a heart, or make music, with a beep or a melody.
+
+19
+00:01:13,440 --> 00:01:15,502
+Second tab: Sensors.
+
+20
+00:01:15,627 --> 00:01:19,564
+Here, the micro:bit tells you what it feels, ten times a second.
+
+21
+00:01:19,665 --> 00:01:21,653
+The temperature, in degrees.
+
+22
+00:01:21,765 --> 00:01:24,865
+The light, from zero to two hundred and fifty-five.
+
+23
+00:01:24,965 --> 00:01:28,003
+The sound, from zero to two hundred and fifty-five too.
+
+24
+00:01:28,102 --> 00:01:29,965
+And motion, when you move it.
+
+25
+00:01:31,844 --> 00:01:33,281
+Try some experiments!
+
+26
+00:01:33,394 --> 00:01:38,306
+Keep the micro:bit warm in your hand: the temperature goes up, very slowly.
+
+27
+00:01:38,394 --> 00:01:42,581
+Cover the lights with your hand: the light drops almost to zero.
+
+28
+00:01:42,694 --> 00:01:45,131
+Clap your hands: the sound jumps up!
+
+29
+00:01:45,232 --> 00:01:47,906
+And shake it: the motion goes wild.
+
+30
+00:01:49,792 --> 00:01:54,279
+The 3D tab: here's your micro:bit, in three dimensions, on the screen.
+
+31
+00:01:54,392 --> 00:01:58,792
+Tilt the board in your hand, and the one on the screen tilts the same way!
+
+32
+00:01:58,892 --> 00:02:00,192
+It's your digital twin.
+
+33
+00:02:02,052 --> 00:02:04,727
+The Motors tab makes servo motors move.
+
+34
+00:02:04,827 --> 00:02:09,614
+A servo turns to an exact angle, from zero to one hundred and eighty degrees.
+
+35
+00:02:09,739 --> 00:02:13,364
+Pick the angle, click Move, and the robot's arm goes up!
+
+36
+00:02:13,464 --> 00:02:14,289
+No motor?
+
+37
+00:02:14,402 --> 00:02:17,114
+The 3D robot arm moves anyway.
+
+38
+00:02:18,992 --> 00:02:20,592
+And here is the GamePad!
+
+39
+00:02:20,705 --> 00:02:25,168
+Every arrow you press shows up on the micro:bit: up, right, down.
+
+40
+00:02:25,280 --> 00:02:30,579
+With a friend, play the maze game: one is the pilot, the other is the robot!
+
+41
+00:02:30,667 --> 00:02:32,004
+And the big FIRE button?
+
+42
+00:02:32,104 --> 00:02:33,479
+A burst of lights!
+
+43
+00:02:35,368 --> 00:02:39,969
+The Graph tab: every sensor becomes a line that moves along with time.
+
+44
+00:02:40,069 --> 00:02:42,956
+When it's quiet, the sound line stays flat.
+
+45
+00:02:43,056 --> 00:02:43,694
+Clap!
+
+46
+00:02:43,793 --> 00:02:45,469
+A big peak, like a mountain.
+
+47
+00:02:45,581 --> 00:02:48,531
+You can even record your experiment, then replay it.
+
+48
+00:02:50,387 --> 00:02:51,362
+Your turn to play!
+
+49
+00:02:51,450 --> 00:02:53,187
+Here are three challenges.
+
+50
+00:02:53,300 --> 00:02:55,350
+One: the secret message.
+
+51
+00:02:55,450 --> 00:02:58,613
+Send your first name, and your neighbour has to read it on the board.
+
+52
+00:02:58,712 --> 00:03:00,162
+Two: the artist.
+
+53
+00:03:00,275 --> 00:03:02,875
+Draw an animal with the twenty-five lights.
+
+54
+00:03:03,025 --> 00:03:04,487
+Three: the drummer.
+
+55
+00:03:04,575 --> 00:03:08,037
+In Graph, make three sound peaks of the same height!
+
+56
+00:03:09,908 --> 00:03:11,270
+No micro:bit at hand?
+
+57
+00:03:11,371 --> 00:03:12,295
+No problem!
+
+58
+00:03:12,383 --> 00:03:17,895
+In the Graph tab, click Simulate: pretend readings arrive, as if the board were there.
+
+59
+00:03:17,995 --> 00:03:21,207
+And in the 3D tab, you can spin the board with the mouse.
+
+60
+00:03:23,080 --> 00:03:23,880
+Well done!
+
+61
+00:03:23,980 --> 00:03:28,829
+Now you know how to control a micro:bit without wires, and read what it feels.
+
+62
+00:03:28,968 --> 00:03:32,380
+Find the Playground and the workshop booklet on the website.
+
+63
+00:03:32,492 --> 00:03:34,042
+See you soon for a new workshop!

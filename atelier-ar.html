@@ -1,0 +1,713 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-angle="الزاوية">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ورشة «تحكّم في micro:bit» · للطباعة</title>
+<link rel="icon" href="assets/logo-wdiy.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;600;700;800&family=Inter:wght@400;500;700;800&family=JetBrains+Mono:wght@600;700&display=swap">
+<style>
+/* A4 booklet: one .page per sheet. Print from the browser (Ctrl+P), A4, margins "none", background graphics on. */
+@page{size:A4;margin:0}
+:root{
+  --ink:#1d2552; --soft:#5e6a90; --line:#c4d9f2; --sky:#e3f1ff;
+  --orange:#ff7a1a; --blue:#3f6df2; --pink:#e83e8c; --purple:#7c5cff;
+  --green:#22c55e; --yellow:#facc15; --red:#ef4444; --case:#1f2440; --app:#0b1226;
+  --kid:"Baloo Bhaijaan 2","Comic Sans MS",system-ui,sans-serif; --ui:"Inter",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html{background:#8a93ad}
+body{margin:0;color:var(--ink);font:500 11.5pt/1.45 var(--ui);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:210mm;height:297mm;margin:10mm auto;background:#fff;position:relative;overflow:hidden;padding:16mm 16mm 18mm;box-shadow:0 6px 30px rgba(0,0,0,.25);display:flex;flex-direction:column}
+@media print{html{background:#fff}.page{margin:0;box-shadow:none;break-after:page}.noprint{display:none!important}}
+.noprint{position:fixed;top:14px;right:14px;z-index:9;display:flex;gap:8px}
+.noprint a,.noprint button{font:700 14px var(--ui);background:var(--ink);color:#fff;border:0;border-radius:99px;padding:10px 18px;cursor:pointer;text-decoration:none}
+.noprint button{background:var(--orange)}
+
+/* page frame */
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:6mm}
+.top img{height:13mm}
+.tag{font:800 8.5pt var(--ui);letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--orange);padding:1.4mm 3.4mm;border-radius:99px}
+.tag.blue{background:var(--blue)} .tag.s1{background:#16a34a} .tag.s2{background:var(--blue)} .tag.s3{background:var(--purple)}
+.foot{position:absolute;left:16mm;right:16mm;bottom:8mm;display:flex;justify-content:space-between;font:500 8.5pt var(--ui);color:var(--soft);border-top:1px solid var(--line);padding-top:2mm}
+h1,h2,h3{font-family:var(--kid);line-height:1.05;margin:0}
+h2{font-size:26pt;font-weight:800}
+h3{font-size:14pt;font-weight:800;margin:5mm 0 2mm}
+.eyebrow{font:800 9pt var(--ui);letter-spacing:.12em;text-transform:uppercase;margin-bottom:1mm}
+p{margin:0 0 2.5mm}
+.name{display:flex;gap:6mm;font:700 11pt var(--kid);margin:3mm 0 4mm}
+.name span{flex:1;border-bottom:1.5px dashed var(--soft);padding-bottom:1mm}
+.box{border:2px solid var(--line);border-radius:5mm;padding:4mm 5mm}
+.tip{background:var(--sky);border-radius:4mm;padding:3mm 4.5mm;font-size:10.5pt}
+.tip b{color:var(--blue)}
+.warn{background:#fff3e8;border-inline-start:5px solid var(--orange)}
+.warn b{color:#c2570c}
+.xp{background:#f1edff;border-inline-start:5px solid var(--purple)}
+.xp b{color:#5b3fd6}
+.kid{font-family:var(--kid);font-size:13.5pt;font-weight:600;line-height:1.3}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:5mm}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4mm}
+table{border-collapse:collapse;width:100%}
+th,td{border:1.5px solid var(--line);padding:2.2mm 3mm;text-align:start;vertical-align:top}
+th{background:var(--sky);font:800 10pt var(--ui)}
+.write{height:11mm}
+.num{font:800 10pt var(--mono)}
+.mono{font-family:var(--mono);font-variant-ligatures:none}
+.chk{display:inline-block;width:5mm;height:5mm;border:2px solid var(--ink);border-radius:1.2mm;vertical-align:-1mm;margin-inline-end:2mm}
+.emoji{font-family:"Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif;line-height:1}
+ul{margin:0 0 2mm;padding-inline-start:5mm} li{margin:.6mm 0}
+/* denser pages (guide) */
+.dense{font-size:10pt;line-height:1.38}
+.dense h3{margin:3.5mm 0 1.5mm}
+.dense th,.dense td{padding:1.4mm 2.4mm}
+.dense .tip{padding:2.4mm 3.5mm;font-size:9.5pt}
+.dense .num{white-space:nowrap}
+.steps{display:grid;grid-template-columns:1fr 1fr;gap:1.5mm 5mm;padding:0;margin:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;margin:0;padding-inline-start:7mm;position:relative}
+.steps li::before{content:counter(s);position:absolute;inset-inline-start:0;top:0;width:5mm;height:5mm;border-radius:50%;background:var(--purple);color:#fff;font:800 8pt/5mm var(--ui);text-align:center}
+
+/* the 5x5 LED screen, to colour in or printed lit */
+.g5{display:inline-grid;grid-template-columns:repeat(5,6.4mm);gap:1.4mm;background:var(--case);padding:2.6mm;border-radius:3mm;direction:ltr}
+.g5 i{width:6.4mm;height:6.4mm;border-radius:1mm;background:#fff;display:block}
+.g5.lit i{background:#4a2323}
+.g5.lit i.on{background:#ff3b30}
+.g5.md{grid-template-columns:repeat(5,5mm);gap:1.2mm;padding:2mm}
+.g5.md i{width:5mm;height:5mm}
+.g5.sm{grid-template-columns:repeat(5,4mm);gap:1mm;padding:1.8mm}
+.g5.sm i{width:4mm;height:4mm}
+/* app buttons, as they look in the Playground */
+.ab{display:inline-block;font:800 9.5pt var(--ui);color:#fff;background:var(--app);border-radius:2mm;padding:.8mm 2.6mm;white-space:nowrap}
+.ab.go{background:var(--green);color:#04210f}
+.chart{border-radius:3mm;background:var(--app);height:34mm;position:relative;overflow:hidden}
+.chart::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 6.5mm,#1e293b 6.5mm 6.8mm)}
+/* maze for the gamepad */
+.maze{display:inline-grid;grid-template-columns:repeat(6,12mm);border:2.5px solid var(--ink);direction:ltr}
+.maze i{width:12mm;height:12mm;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-style:normal;font-size:16pt}
+.maze i.w{background:#c9cbd8}
+
+/* cover */
+.cover{background:linear-gradient(180deg,var(--sky),#fff 70%)}
+.cover h1{font-size:44pt;font-weight:800;line-height:.95;margin:2mm 0 3mm}
+.cover .box{font-size:10pt;padding:3mm 4.5mm}
+.badges{display:flex;gap:2mm;flex-wrap:wrap;margin:3mm 0 4mm}
+.badges span{background:#fff;border:2px solid var(--line);border-radius:99px;padding:1mm 3mm;font:700 9pt var(--ui)}
+.toc{list-style:none;padding:0;margin:0}
+.toc li{display:flex;gap:3mm;align-items:baseline;border-bottom:1px dotted var(--line);padding:.35mm 0}
+.toc li b{font-family:var(--kid);font-size:10.5pt}
+.toc li span{margin-inline-start:auto;color:var(--soft);font-size:9pt}
+.toc li.s{border:0;padding-top:1.2mm;font:800 8.5pt var(--ui);letter-spacing:.08em;text-transform:uppercase}
+
+/* certificate */
+.cert{border:3mm solid var(--orange);border-radius:8mm;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:10mm;background:radial-gradient(circle at 50% 30%,#fff,var(--sky))}
+.cert h2{font-size:40pt;color:var(--orange)}
+.cert .line{width:70%;border-bottom:2px dashed var(--soft);height:14mm;margin:4mm auto}
+html[lang=ar] body{font-family:var(--kid);font-size:12pt}
+html[lang=ar] .eyebrow,html[lang=ar] .tag,html[lang=ar] .toc li.s{font-family:var(--kid);letter-spacing:0}
+html[lang=ar] .eyebrow{font-size:11pt}
+html[lang=ar] h1{line-height:1.15}
+html[lang=ar] .kid{font-size:12.5pt}
+</style>
+</head>
+<body>
+<div class="noprint"><a href="index.html">→ Playground</a><button onclick="print()">🖨️ اطبع</button><a href="atelier-ar.pdf" download>PDF</a></div>
+
+<!-- ================================================================ 1. الغلاف -->
+<section class="page cover">
+  <div class="top"><a href="https://workshop-diy.org"><img src="assets/logo-wdiy.svg" alt="Workshop DIY"></a><span class="tag">ورشة للطباعة</span></div>
+  <div style="display:flex;gap:8mm;align-items:center;margin-top:0">
+    <div style="flex:1">
+      <div class="eyebrow" style="color:var(--green)">ورشة micro:bit V2 · مع micro:bit Playground</div>
+      <h1>تحكّم في<br>micro:bit!</h1>
+      <p class="kid" style="font-size:13pt">نتكلّم مع micro:bit من الحاسوب، بدون أي سلك. نقرأ ما يحسّ به، ونرسم بيانات، ونحرّك محركات وروبوتات ثلاثية الأبعاد.</p>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:3mm"><img src="assets/robot-wow.svg" alt="" style="height:22mm">
+      <div class="g5 lit md" data-img="HEART"></div></div>
+  </div>
+  <div class="badges"><span>👧 من 8 إلى 14 سنة</span><span>⏱️ 3 حصص، كل حصة ساعة ونصف، أو حسب الاختيار</span><span>👥 طفلان أو ثلاثة لكل micro:bit</span><span>📡 بدون أي توصيل</span></div>
+
+  <div class="grid2">
+    <div class="box">
+      <h3 style="margin-top:0">سيتعلّم الأطفال</h3>
+      <ul>
+        <li>أن <b>البلوتوث</b> يرسل رسائل بموجات الراديو، في الاتجاهين؛</li>
+        <li>أن لـ micro:bit <b>مستشعرات</b>: الحرارة، الضوء، الصوت، الحركة، البوصلة، الأزرار، اللمس؛</li>
+        <li>أن المستشعر يحوّل العالم إلى <b>أرقام</b>، وكيف نقرؤها على <b>رسم بياني</b>؛</li>
+        <li>إجراء <b>تجربة</b> صغيرة: سؤال، فرضية، قياس، استنتاج؛</li>
+        <li>ما هي <b>الزاوية</b>، باستعمال محرك مؤازر؛</li>
+        <li><b>القيادة</b>: لوحة الألعاب، روبوتات ثلاثية الأبعاد، متاهة.</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3 style="margin-top:0">في هذا الكتيّب</h3>
+      <ol class="toc">
+        <li><b>دليل المنشّط</b><span>ص 2-3</span></li>
+        <li class="s" style="color:#16a34a">الحصة 1 · نكتشف</li>
+        <li><b>1 · حواس micro:bit</b><span>ص 4</span></li>
+        <li><b>2 · أتّصل</b><span>ص 5</span></li>
+        <li><b>3 · أتحكّم في الأضواء</b><span>ص 6</span></li>
+        <li><b>4 · الأزرار واللمس</b><span>ص 7</span></li>
+        <li class="s" style="color:var(--blue)">الحصة 2 · نقيس</li>
+        <li><b>5 · قياساتي</b><span>ص 8</span></li>
+        <li><b>6 · البوصلة</b><span>ص 9</span></li>
+        <li><b>7 · أقرأ رسمًا بيانيًا</b><span>ص 10</span></li>
+        <li><b>8 · العالِم الصغير</b><span>ص 11</span></li>
+        <li class="s" style="color:var(--purple)">الحصة 3 · نبني ونلعب</li>
+        <li><b>9 · المحركات</b><span>ص 12</span></li>
+        <li><b>10 · لوحة الألعاب</b><span>ص 13</span></li>
+        <li><b>11 · الروبوتات ثلاثية الأبعاد</b><span>ص 14</span></li>
+        <li><b>12 · المزيد!</b><span>ص 15</span></li>
+        <li><b>13 · التحدي الكبير · الشهادة</b><span>ص 16-17</span></li>
+      </ol>
+    </div>
+  </div>
+  <div class="tip" style="margin-top:4mm">🎬 <b>للبداية:</b> فيديو الأطفال على <b dir="ltr">abourdim.github.io/bit-playground/videos/kids-ar.mp4</b> والتطبيق على <b dir="ltr">abourdim.github.io/bit-playground</b></div>
+  <div class="foot"><span>Workshop DIY · workshop-diy.org</span><span>تحكّم في micro:bit · 1</span></div>
+</section>
+
+<!-- ================================================================ 2. الدليل 1 -->
+<section class="page dense">
+  <div class="top"><img src="assets/logo-wdiy.svg" alt=""><span class="tag blue">للمنشّط</span></div>
+  <div class="eyebrow" style="color:var(--blue)">التحضير</div>
+  <h2>دليل المنشّط</h2>
+
+  <div class="grid2" style="margin-top:4mm">
+    <div>
+      <h3 style="margin-top:0">المعدّات لكل فريق</h3>
+      <ul>
+        <li><b>micro:bit V2</b> واحد (الإصدار الأول ليس فيه ميكروفون) مع كابل USB أو علبة بطاريات؛</li>
+        <li>حاسوب واحد فيه <b>Chrome</b> أو <b>Edge</b> والبلوتوث مشغّل (هاتف Android مع Chrome يعمل أيضًا)؛</li>
+        <li>أوراق الحصة وأقلام تلوين.</li>
+      </ul>
+      <h3>اختياري (الحصة 3)</h3>
+      <ul>
+        <li>محرك أو محركان <b>مؤازران</b> (سيرفو) موصولان بـ <b>P1</b> و <b>P2</b>، مع لوحة توسعة لـ micro:bit تغذّيهما.</li>
+        <li>بدون محرك، كل شيء يعمل رغم ذلك: <b>Robot Arm</b> و <b>Robot Buggy</b> في تبويب ثلاثي الأبعاد يتحرّكان بأشرطة تبويب المحركات.</li>
+      </ul>
+      <div class="tip warn"><b>⚠️ المتصفح:</b> Safari و Firefox وأجهزة iPhone و iPad لا تدعم بلوتوث الويب. استعمل Chrome أو Edge.</div>
+    </div>
+    <div>
+      <h3 style="margin-top:0">قبل الورشة (مرة لكل بطاقة)</h3>
+      <ol class="steps" style="grid-template-columns:1fr">
+        <li>افتح Playground، وانقر على <span class="ab">🤖 البرنامج الثابت</span> ثم <b>نسخ الكود</b>.</li>
+        <li>على <span class="mono">makecode.microbit.org</span>: <b>مشروع جديد</b>، زر <b>{} JavaScript</b>، حدّد الكل (Ctrl+A) والصق (Ctrl+V).</li>
+        <li>صِل البطاقة بـ USB، وانقر على <b>تنزيل</b>، واسحب ملف <span class="mono">.hex</span> إلى قرص <b>MICROBIT</b>.</li>
+        <li>تعرض البطاقة <b>علامة خطأ</b>: إنها جاهزة. يبقى البرنامج فيها حتى بعد فصلها.</li>
+      </ol>
+      <p style="margin-top:2mm"><span class="chk"></span>ألصق ملصقًا مرقّمًا على كل بطاقة واكتب اسمها في قائمة البلوتوث، مثلًا <span class="mono">BBC micro:bit [zuvog]</span>.</p>
+      <h3>وضع المبتدئ ووضع الخبير</h3>
+      <p>يبدأ التطبيق في وضع <b>مبتدئ</b>: هو وضع كل الأوراق. زر <b>خبير</b> (تحت زر الاتصال) يضيف تبويب <b>اختبار</b>، و<b>سجل الرسائل</b> (رسائل البلوتوث الحقيقية)، وتردّد الصفّارة، والضبط الدقيق للمحركات وأدوات أخرى. نستعمله في الخانات البنفسجية «للكبار».</p>
+    </div>
+  </div>
+
+  <h3>إذا تعطّل شيء</h3>
+  <table>
+    <tr><th style="width:52mm">المشكلة</th><th>الحل</th></tr>
+    <tr><td>البطاقة ليست في القائمة</td><td>يجب أن تعرض علامة الخطأ؛ وإلا أعد التحميل. البطاقة المتصلة بحاسوب آخر تختفي: انقر هناك على <span class="ab">✕ قطع الاتصال</span>.</td></tr>
+    <tr><td>زر اتصال لا يفعل شيئًا</td><td>متصفح غير مناسب (Safari، Firefox، iPhone) أو البلوتوث مطفأ.</td></tr>
+    <tr><td>ينقطع الاتصال</td><td>اقترب من الحاسوب أو غيّر البطاريات. التطبيق يعيد المحاولة وحده عدة مرات.</td></tr>
+    <tr><td>الصوت يبقى 0</td><td>البطاقة من الإصدار الأول: يلزم V2.</td></tr>
+    <tr><td>البوصلة لا تعرض شيئًا</td><td>لا تعمل إلا بعد <b>معايرة</b> (الورقة 6).</td></tr>
+    <tr><td>لا توجد بطاقة أبدًا</td><td>في الرسم البياني، زر <span class="ab">🎲 محاكاة</span> يرسل قياسات وهمية؛ وتبويب ثلاثي الأبعاد يدور بالفأرة.</td></tr>
+  </table>
+  <div class="foot"><span>Workshop DIY · workshop-diy.org</span><span>تحكّم في micro:bit · 2</span></div>
+</section>
+
+<!-- ================================================================ 3. الدليل 2 -->
+<section class="page dense" style="font-size:9.6pt">
+  <div class="top"><img src="assets/logo-wdiy.svg" alt=""><span class="tag blue">للمنشّط</span></div>
+  <div class="eyebrow" style="color:var(--blue)">التنشيط</div>
+  <h2>الحصص الثلاث</h2>
+  <p style="margin-top:1mm">كل حصة تدوم ساعة ونصفًا وتكفي وحدها. إذا كانت عندك حصة واحدة فقط، فاختر الحصة 1. تبدأ كل حصة بالاتصال (الورقة 2).</p>
+
+  <h3 style="color:#16a34a">الحصة 1 · نكتشف</h3>
+  <table>
+    <tr><td class="num" style="width:17mm">15 د</td><td style="width:42mm"><b>الاستقبال + الفيديو</b></td><td>الفيديو، ثم: «كيف يتكلّم جهاز التحكم عن بعد مع التلفاز؟»</td></tr>
+    <tr><td class="num">15 د</td><td><b>الورقة 1 · الحواس</b></td><td>ربط الحواس؛ ترتيب الرسائل حسب اتجاه سفرها.</td></tr>
+    <tr><td class="num">15 د</td><td><b>الورقة 2 · الاتصال</b></td><td>كل فريق يتّصل ببطاقته <b>هو</b> (الملصق).</td></tr>
+    <tr><td class="num">25 د</td><td><b>الورقة 3 · الأضواء</b></td><td>تبويب التحكم: رسالة، رسم على الأضواء، أيقونات، أصوات.</td></tr>
+    <tr><td class="num">20 د</td><td><b>الورقة 4 · الأزرار واللمس</b></td><td>تبويب المستشعرات: الزرّان A و B، المنافذ P0 P1 P2، الشعار، السلسلة البشرية.</td></tr>
+  </table>
+  <h3 style="color:var(--blue)">الحصة 2 · نقيس</h3>
+  <table>
+    <tr><td class="num" style="width:17mm">10 د</td><td style="width:42mm"><b>الاتصال</b></td><td>الورقة 2، باستقلالية.</td></tr>
+    <tr><td class="num">20 د</td><td><b>الورقة 5 · القياسات</b></td><td>نخمّن ثم نقيس؛ نضبط مرجع الصوت ومرجع الضوء.</td></tr>
+    <tr><td class="num">15 د</td><td><b>الورقة 6 · البوصلة</b></td><td>المعايرة (لعبة ملء الشاشة)، إيجاد الشمال، قياس الزوايا.</td></tr>
+    <tr><td class="num">20 د</td><td><b>الورقة 7 · الرسم البياني</b></td><td>قراءة رسم مطبوع، ثم صنع رسم. أنواع الرسوم.</td></tr>
+    <tr><td class="num">25 د</td><td><b>الورقة 8 · العالِم</b></td><td>تجربة حقيقية على الحرارة، بزر التسجيل.</td></tr>
+  </table>
+  <h3 style="color:var(--purple)">الحصة 3 · نبني ونلعب</h3>
+  <table>
+    <tr><td class="num" style="width:17mm">10 د</td><td style="width:42mm"><b>الاتصال</b></td><td>الورقة 2، باستقلالية.</td></tr>
+    <tr><td class="num">15 د</td><td><b>الورقة 9 · المحركات</b></td><td>الزوايا من 0 إلى 180°، بمحرك أو بدونه.</td></tr>
+    <tr><td class="num">15 د</td><td><b>الورقة 10 · لوحة الألعاب</b></td><td>المتاهة البشرية: طفل يقود، والآخر هو الروبوت.</td></tr>
+    <tr><td class="num">20 د</td><td><b>الورقة 11 · الروبوتات</b></td><td>Robot Buggy، Robot Arm، Balance Game، Weather Station.</td></tr>
+    <tr><td class="num">10 د</td><td><b>الورقة 12 · المزيد</b></td><td>أدوات التحكم الممتعة؛ وضع الخبير للكبار.</td></tr>
+    <tr><td class="num">20 د</td><td><b>الورقة 13 + الشهادة</b></td><td>التحدي الكبير بالفرق، ثم الشهادات.</td></tr>
+  </table>
+
+  <div class="tip" style="margin-top:2.5mm"><b>✅ الأجوبة:</b> الورقة 1: الحرارة ← الجلد، الضوء ← العينان، الصوت ← الأذنان، الحركة ← التوازن؛ TEMP و SOUND تذهبان إلى الحاسوب، والقلب واللحن إلى micro:bit. الورقة 2: قبل علامة خطأ، بعد علامة صح. الورقة 6: ش 0°، ق 90°، ج 180°، غ 270°. الورقة 7: 4 تصفيقات، الأقوى قرب الثانية 6، حوالي 220. الورقة 9: 0° و 180° متقابلتان، و 90° في الوسط. الورقة 13: البلوتوث، أرقام، 255، 180.</div>
+  <div class="foot"><span>Workshop DIY · workshop-diy.org</span><span>تحكّم في micro:bit · 3</span></div>
+</section>
+
+<!-- ================================================================ 4. الورقة 1 -->
+<section class="page">
+  <div class="top"><img src="assets/logo-wdiy.svg" alt=""><span class="tag s1">الحصة 1 · الورقة 1</span></div>
+  <div class="eyebrow" style="color:var(--green)">البلوتوث والمستشعرات</div>
+  <h2>حواس micro:bit</h2>
+  <div class="name"><span>الاسم:</span><span>الفريق:</span></div>
+
+  <div class="tip kid" style="font-size:12.5pt">📡 يتكلّم micro:bit مع الحاسوب <b>بالبلوتوث</b>: <b>موجات راديو</b> لا نراها، مثل جهاز اللاسلكي. إنه <b>يرسل</b> ما يحسّ به، والحاسوب <b>يردّ</b> عليه بأوامر.</div>
+
+  <h3>🔗 اربط كل حاسة من حواس micro:bit بحاستك</h3>
+  <div style="display:flex;justify-content:space-between;align-items:center;margin:2mm 6mm">
+    <div style="display:flex;flex-direction:column;gap:5mm">
+      <div class="kid"><span class="emoji">🌡️</span> الحرارة ●</div>
+      <div class="kid"><span class="emoji">☀️</span> الضوء ●</div>
+      <div class="kid"><span class="emoji">🎤</span> الصوت ●</div>
+      <div class="kid"><span class="emoji">🤸</span> الحركة ●</div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:5mm;align-items:flex-start">
+      <div class="kid">● عيناي <span class="emoji">👀</span></div>
+      <div class="kid">● توازني <span class="emoji">🧘</span></div>
+      <div class="kid">● جلدي <span class="emoji">✋</span></div>
+      <div class="kid">● أذناي <span class="emoji">👂</span></div>
+    </div>
+  </div>
+
+  <h3>✉️ في أي اتجاه تسافر الرسالة؟</h3>
+  <p>لكل رسالة، ارسم سهمًا يتّجه نحو الحاسوب، أو نحو micro:bit.</p>
+  <table>
+    <tr><th style="width:30%">micro:bit</th><th style="width:40%;text-align:center">الرسالة</th><th style="width:30%">الحاسوب</th></tr>
+    <tr><td class="write"></td><td class="mono" style="text-align:center;vertical-align:middle">TEMP:22</td><td></td></tr>
+    <tr><td class="write"></td><td class="kid" style="text-align:center;vertical-align:middle">«اعرض قلبًا ❤️»</td><td></td></tr>
+    <tr><td class="write"></td><td class="mono" style="text-align:center;vertical-align:middle">SOUND:35</td><td></td></tr>
+    <tr><td class="write"></td><td class="kid" style="text-align:center;vertical-align:middle">«اعزف لحنًا 🎵»</td><td></td></tr>
+  </table>
+
+  <h3>🤔 وأنت، ما رأيك؟</h3>
+  <p class="kid">اذكر شيئًا آخر يعمل بدون سلك: ……………………………………………………………</p>
+  <p class="kid">حاسة ليست عند micro:bit: ……………………………………………………………………</p>
+  <div class="tip xp" style="margin-top:2mm"><b>🧑‍🔬 للكبار:</b> انتقل إلى وضع <b>خبير</b>. يعرض <b>سجل الرسائل</b> الرسائل الحقيقية التي تسافر، مثل <span class="mono">TEMP:22</span>. كم رسالة ترى في ثانية واحدة؟ ………</div>
+  <div class="foot"><span>Workshop DIY · workshop-diy.org</span><span>تحكّم في micro:bit · 4</span></div>
+</section>
+
+<!-- ================================================================ 5. الورقة 2 -->
+<section class="page">
+  <div class="top"><img src="assets/logo-wdiy.svg" alt=""><span class="tag s1">الحصة 1 · الورقة 2</span></div>
+  <div class="eyebrow" style="color:var(--blue)">الاتصال</div>
+  <h2>أتّصل</h2>
+  <div class="name"><span>الاسم:</span><span>الفريق:</span></div>
+
+  <div class="tip kid" style="font-size:12.5pt">🔗 البرنامج الصحيح موجود في بطاقتك. ضع علامة عند كل خطوة!</div>
+
+  <h3>✅ الخطوات</h3>
+  <table>
+    <tr><td style="width:10mm"><span class="chk"></span></td><td class="kid">أشغّل micro:bit. يعرض <b>علامة خطأ</b>.</td></tr>
+    <tr><td><span class="chk"></span></td><td class="kid">أفتح <b>Chrome</b> أو <b>Edge</b> على <span class="mono" style="font-size:10.5pt">abourdim.github.io/bit-playground</span></td></tr>
+    <tr><td><span class="chk"></span></td><td class="kid">أنقر على <span class="ab go">🔗 اتصال</span></td></tr>
+    <tr><td><span class="chk"></span></td><td class="kid">في القائمة، أختار بطاقتي <b>أنا</b>: <span dir="ltr"><span class="mono" style="font-size:10.5pt">BBC micro:bit [ </span><span style="display:inline-block;width:26mm;border-bottom:1.5px dashed var(--soft)"></span><span class="mono" style="font-size:10.5pt"> ]</span></span></td></tr>
+    <tr><td><span class="chk"></span></td><td class="kid">تعرض البطاقة <b>علامة صح</b>، وتكتب الشاشة <b style="color:#16a34a">متصل</b>.</td></tr>
+  </table>
+
+  <h3>🖍️ لوّن ما تعرضه البطاقة</h3>
+  <div class="grid2" style="text-align:center">
+    <div class="box"><p class="kid">قبل: جاهز للاتصال</p><div class="g5 md"></div></div>
+    <div class="box"><p class="kid">بعد: متصل!</p><div class="g5 md"></div></div>
+  </div>
+
+  <h3>🆘 إذا لم ينجح ذلك</h3>
+  <table>
+    <tr><th style="width:45%">ما أراه</th><th>ما أفعله</th></tr>
+    <tr><td class="kid">زر اتصال لا يفعل شيئًا</td><td>أتأكّد أنني أستعمل Chrome أو Edge، وأن البلوتوث مشغّل.</td></tr>
+    <tr><td class="kid">بطاقتي ليست في القائمة</td><td>أتأكّد أنها تعرض علامة الخطأ. أنادي شخصًا كبيرًا.</td></tr>
+    <tr><td class="kid">ينقطع الاتصال</td><td>أقترب من الحاسوب. أنقر على اتصال من جديد.</td></tr>
+  </table>
+  <div class="foot"><span>Workshop DIY · workshop-diy.org</span><span>تحكّم في micro:bit · 5</span></div>
+</section>
+
+<!-- ================================================================ 6. الورقة 3 -->
+<section class="page">
+  <div class="top"><img src="assets/logo-wdiy.svg" alt=""><span class="tag s1">الحصة 1 · الورقة 3</span></div>
+  <div class="eyebrow" style="color:var(--purple)">تبويب 🎛️ التحكم</div>
+  <h2>أتحكّم في الأضواء</h2>
+  <div class="name"><span>الاسم:</span><span>الفريق:</span></div>
+
+  <h3 style="margin-top:2mm">💬 المهمة 1 · رسالة</h3>
+  <p class="kid">في <b>عرض رسالة</b> أكتب بحروف لاتينية، ثم أنقر على <span class="ab go">📨 إرسال</span>. تمرّ الرسالة على الأضواء.</p>
+  <p class="kid">رسالتي: ……………………………………………………… &nbsp; مرّت على الأضواء <span class="chk"></span></p>
+  <p class="kid">هل تأخذ الرسالة الأطول وقتًا أطول؟ أقيس الوقت: 3 حروف ……… ث، 10 حروف ……… ث</p>
+
+  <h3>🎨 المهمة 2 · أرسم على الأضواء</h3>
+  <p>أولًا على الورق: لوّن المربعات. ثم انقل رسمك إلى <b>ارسم على LEDs</b> وانقر على <span class="ab">إرسال</span>.</p>
+  <div class="grid3" style="text-align:center">
+    <div><div class="g5"></div><p class="kid" style="margin-top:2mm">رسمي 1</p></div>
+    <div><div class="g5"></div><p class="kid" style="margin-top:2mm">رسمي 2</p></div>
+    <div><div class="g5"></div><p class="kid" style="margin-top:2mm">رسمي 3</p></div>
+  </div>
+  <p style="margin-top:2mm">جرّب أيضًا <b>أشكال سريعة</b> <span class="ab">❤️ قلب</span> <span class="ab">😊 ابتسامة</span> <span class="ab">✔️ علامة صح</span> و<b>عرض الأيقونات</b>. أيقونتي المفضّلة: ……………</p>
+
+  <h3>🎵 المهمة 3 · الأصوات</h3>
+  <p>في <b>إصدار أصوات</b>، استمع إلى كل زر ورتّبها من الأخفض (1) إلى الأعلى (3).</p>
+  <table>
+    <tr><th>صوت منخفض</th><th>صافرة</th><th>صوت عالي</th><th>لحن</th></tr>
+    <tr><td class="write"></td><td class="write"></td><td class="write"></td><td class="kid" style="vertical-align:middle">أعجبني: <span class="chk"></span></td></tr>
+  </table>
+  <div class="tip xp" style="margin-top:3mm"><b>🧑‍🔬 للكبار:</b> في وضع <b>خبير</b>، شريط <b>Frequency</b> يضبط حدّة الصفّارة، من 100 إلى 2000 هرتز. ما أخفض نغمة ما زلت تسمعها؟ ……… هرتز</div>
+  <div class="foot"><span>Workshop DIY · workshop-diy.org</span><span>تحكّم في micro:bit · 6</span></div>
+</section>
+
+<!-- ================================================================ 7. الورقة 4 -->
+<section class="page">
+  <div class="top"><img src="assets/logo-wdiy.svg" alt=""><span class="tag s1">الحصة 1 · الورقة 4</span></div>
+  <div class="eyebrow" style="color:var(--orange)">تبويب 👀 المستشعرات</div>
+  <h2>الأزرار واللمس</h2>
+  <div class="name"><span>الاسم:</span><span>الفريق:</span></div>
+
+  <div class="tip kid" style="font-size:12.5pt">👆 لـ micro:bit مداخل: <b>زرّان</b>، و<b>3 منافذ</b> ذهبية (P0، P1، P2) و<b>شعار</b> يحسّ بإصبعك. في تبويب المستشعرات، تضيء كل بطاقة عندما تلمسها.</div>
+
+  <h3>🔎 أجرّب كل مدخل</h3>
+  <table>
+    <tr><th style="width:32%">المدخل</th><th>كيف أفعل</th><th style="width:20mm">يعمل</th></tr>
+    <tr><td class="kid">الزر A</td><td>أضغط على الزر الأيسر.</td><td><span class="chk"></span></td></tr>
+    <tr><td class="kid">الزر B</td><td>أضغط على الزر الأيمن.</td><td><span class="chk"></span></td></tr>
+    <tr><td class="kid">الشعار</td><td>أضع إصبعًا على الشعار الذهبي، فوق الأضواء.</td><td><span class="chk"></span></td></tr>
+    <tr><td class="kid">اللمس P0</td><td>ألمس <b>GND</b> بيد و<b>P0</b> باليد الأخرى.</td><td><span class="chk"></span></td></tr>
+    <tr><td class="kid">اللمس P1 و P2</td><td>نفس الشيء، مع P1 ثم P2.</td><td><span class="chk"></span></td></tr>
+  </table>
+
+  <h3>🧑‍🤝‍🧑 السلسلة البشرية</h3>
+  <p class="kid">طفل يلمس <b>GND</b>، وآخر يلمس <b>P0</b>. يمسكان بيدي بعضهما… فيضيء اللمس P0! يمرّ تيار صغير جدًا عبركم.</p>
+  <p class="kid">كم طفلًا في أطول سلسلة نجحت عندنا؟ ……… &nbsp; وإذا أفلتنا الأيدي؟ ……………………</p>
+
+  <h3>⚡ لعبة سرعة البديهة</h3>
+  <p class="kid">يقول جارك «A!» أو «B!». تضغط بأسرع ما يمكن. ينظر هو إلى الشاشة: هل أضاء الزر الصحيح؟</p>
+  <table>
+    <tr><th>المحاولة</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr>
+    <tr><td class="kid">الزر الصحيح ✓ أو ✗</td><td class="write"></td><td></td><td></td><td></td><td></td></tr>
+  </table>
+  <div class="foot"><span>Workshop DIY · workshop-diy.org</span><span>تحكّم في micro:bit · 7</span></div>
+</section>
+
+<!-- ================================================================ 8. الورقة 5 -->
+<section class="page">
+  <div class="top"><img src="assets/logo-wdiy.svg" alt=""><span class="tag s2">الحصة 2 · الورقة 5</span></div>
+  <div class="eyebrow" style="color:var(--blue)">تبويب 👀 المستشعرات</div>
+  <h2>قياساتي</h2>
+  <div class="name"><span>الاسم:</span><span>الفريق:</span></div>
+
+  <div class="tip kid" style="font-size:12.5pt">🔢 يحوّل micro:bit العالم إلى <b>أرقام</b>، 10 مرات في الثانية. الضوء والصوت من <b>0</b> إلى <b>255</b>. ودرجة الحرارة <b>بالدرجات</b>.</div>
+
+  <h3>🎯 أخمّن، ثم أقيس</h3>
+  <table>
+    <tr><th style="width:44%">التجربة</th><th style="width:20%">المستشعر</th><th>تخميني</th><th>القياس</th></tr>
+    <tr><td class="kid">micro:bit موضوع على الطاولة</td><td>درجة الحرارة</td><td></td><td></td></tr>
+    <tr><td class="kid">أمسكه في يدي دقيقة واحدة</td><td>درجة الحرارة</td><td></td><td></td></tr>
+    <tr><td class="kid">ضوء القسم</td><td>الضوء</td><td></td><td></td></tr>
+    <tr><td class="kid">أغطّي الأضواء بيدي</td><td>الضوء</td><td></td><td></td></tr>
+    <tr><td class="kid">القسم كله صامت</td><td>الصوت</td><td></td><td></td></tr>
+    <tr><td class="kid">أصفّق بيديّ</td><td>الصوت</td><td></td><td></td></tr>
+    <tr><td class="kid">موضوع بشكل مستوٍ، ثم أهزّه</td><td>الحركة</td><td></td><td></td></tr>
+  </table>
+
+  <h3>⚙️ المعايرة: نقطة البداية</h3>
+  <p>في أسفل تبويب المستشعرات، تخبر <b>المعايرة</b> micro:bit بما هو «عادي» عندكم.</p>
+  <table>
+    <tr><td style="width:10mm"><span class="chk"></span></td><td><b>مرجع الصوت:</b> عندما يكون القسم هادئًا، انقر على <b>ضبط المحيط</b>.</td></tr>
+    <tr><td><span class="chk"></span></td><td><b>مرجع الضوء:</b> مع الضوء العادي، انقر على <b>ضبط المحيط</b>.</td></tr>
+    <tr><td><span class="chk"></span></td><td><b>مقياس التسارع:</b> ضع البطاقة بشكل مستوٍ، وانقر على <b>ضبط المستوى</b>.</td></tr>
+  </table>
+  <p class="kid" style="margin-top:3mm">صمت قسمنا يساوي ……… . سنستعمله في التحدي الكبير!</p>
+  <div class="foot"><span>Workshop DIY · workshop-diy.org</span><span>تحكّم في micro:bit · 8</span></div>
+</section>
+
+<!-- ================================================================ 9. الورقة 6 -->
+<section class="page">
+  <div class="top"><img src="assets/logo-wdiy.svg" alt=""><span class="tag s2">الحصة 2 · الورقة 6</span></div>
+  <div class="eyebrow" style="color:var(--green)">تبويب 👀 المستشعرات · البوصلة</div>
+  <h2>البوصلة</h2>
+  <div class="name"><span>الاسم:</span><span>الفريق:</span></div>
+
+  <div class="tip kid" style="font-size:12.5pt">🧭 يحسّ micro:bit <b>بالمجال المغناطيسي</b> للأرض، مثل البوصلة. لكن أولًا، يجب <b>معايرته</b>.</div>
+
+  <h3>🎮 الخطوة 1 · لعبة ملء الشاشة</h3>
+  <p class="kid">في <b>معايرة البوصلة</b>، انقر على <b>معايرة</b>. يطلب منك micro:bit أن تميل البطاقة في كل الاتجاهات، حتى تضيء <b>كل الأضواء</b>.</p>
+  <p class="kid">ملأت الشاشة <span class="chk"></span> &nbsp; استغرق ذلك حوالي ……… ثانية.</p>
+
+  <h3>🧭 الخطوة 2 · وردة الرياح</h3>
+  <div style="display:flex;gap:8mm;align-items:center">
+    <svg viewBox="0 0 200 200" style="width:54mm;flex:none">
+      <circle cx="100" cy="100" r="92" fill="#f4f8ff" stroke="#1d2552" stroke-width="3"/>
+      <path d="M100 18 L112 100 L100 182 L88 100 Z" fill="#c4d9f2"/><path d="M18 100 L100 88 L182 100 L100 112 Z" fill="#c4d9f2"/>
+      <path d="M100 18 L112 100 L88 100 Z" fill="#ef4444"/>
+      <text x="100" y="14" text-anchor="middle" font-family="Baloo Bhaijaan 2" font-weight="800" font-size="20" fill="#1d2552">ش</text>
+      <rect x="166" y="88" width="30" height="24" rx="4" fill="#fff" stroke="#5e6a90" stroke-dasharray="4 3"/>
+      <rect x="85" y="176" width="30" height="24" rx="4" fill="#fff" stroke="#5e6a90" stroke-dasharray="4 3"/>
+      <rect x="4" y="88" width="30" height="24" rx="4" fill="#fff" stroke="#5e6a90" stroke-dasharray="4 3"/>
+    </svg>
+    <div class="kid">اكتب <b>ق</b> (الشرق)، <b>ج</b> (الجنوب) و<b>غ</b> (الغرب) في الخانات.<br><br>تعطي البوصلة رقمًا من <b>0 إلى 360</b>.<br>الشمال يساوي <b>0</b>. الشرق يساوي ……… ،<br>الجنوب ……… ، الغرب ……… .</div>
+  </div>
+
+  <h3>📐 الخطوة 3 · أصوّب وأقيس</h3>
+  <p>ضع البطاقة بشكل مستوٍ ووجّهها نحو كل شيء. اكتب رقم <b>البوصلة</b>.</p>
+  <table>
+    <tr><th style="width:45%">أصوّب نحو…</th><th>تقول البوصلة</th><th>أقرب إلى ش، ق، ج أو غ؟</th></tr>
+    <tr><td class="kid">الباب</td><td class="write"></td><td></td></tr>
+    <tr><td class="kid">النافذة</td><td class="write"></td><td></td></tr>
+    <tr><td class="kid">السبّورة</td><td class="write"></td><td></td></tr>
+  </table>
+  <div class="tip warn" style="margin-top:3mm"><b>⚠️ انتبه:</b> الأشياء الحديدية والمغناطيس والحواسيب تخدع البوصلة. ابتعد قليلًا لتقيس.</div>
+  <div class="foot"><span>Workshop DIY · workshop-diy.org</span><span>تحكّم في micro:bit · 9</span></div>
+</section>
+
+<!-- ================================================================ 10. الورقة 7 -->
+<section class="page">
+  <div class="top"><img src="assets/logo-wdiy.svg" alt=""><span class="tag s2">الحصة 2 · الورقة 7</span></div>
+  <div class="eyebrow" style="color:var(--purple)">تبويب 📈 الرسم البياني</div>
+  <h2>أقرأ رسمًا بيانيًا</h2>
+  <div class="name"><span>الاسم:</span><span>الفريق:</span></div>
+
+  <div class="tip kid" style="font-size:12.5pt">📈 في الرسم البياني، يتقدّم <b>الوقت</b> نحو اليمين، وكلما <b>ارتفع</b> الخط كانت القيمة أكبر.</div>
+
+  <h3>🔍 سجّل فريق الصوت. اقرأ رسمه!</h3>
+  <svg viewBox="0 0 560 230" style="width:100%;height:auto;direction:ltr">
+    <rect x="40" y="10" width="510" height="190" rx="10" fill="#0b1226"/>
+    <g stroke="#1e293b" stroke-width="1.5"><line x1="40" x2="550" y1="48" y2="48"/><line x1="40" x2="550" y1="86" y2="86"/><line x1="40" x2="550" y1="124" y2="124"/><line x1="40" x2="550" y1="162" y2="162"/></g>
+    <path d="M40 180 L80 178 L90 179 L100 182 L130 178 L140 60 L150 120 L160 170 L190 179 L230 176 L240 112 L250 150 L260 176 L300 178 L340 177 L360 30 L370 100 L380 168 L420 179 L450 176 L460 140 L470 165 L480 178 L550 178" fill="none" stroke="#a855f7" stroke-width="4" stroke-linejoin="round"/>
+    <g font-family="JetBrains Mono" font-size="12" fill="#1d2552"><text x="34" y="204" text-anchor="end">0</text><text x="34" y="52" text-anchor="end">200</text><text x="34" y="128" text-anchor="end">100</text>
+      <text x="40" y="220">0 s</text><text x="142" y="220">2 s</text><text x="244" y="220">4 s</text><text x="346" y="220">6 s</text><text x="448" y="220">8 s</text><text x="520" y="220">10 s</text></g>
+    <text x="60" y="30" font-family="Inter" font-weight="800" font-size="13" fill="#d8b4fe">● Sound</text>
+  </svg>
+  <p class="kid">كم مرة صفّقوا؟ ……… &nbsp; في أي ثانية تقريبًا كان الصوت الأقوى؟ ……… ث</p>
+  <p class="kid">كان يساوي تقريبًا: ……… &nbsp; وأخفّ تصفيقة كانت تساوي تقريبًا: ………</p>
+
+  <h3>✋ دوري</h3>
+  <p>اختر <b>Sound</b> (الصوت) وحده فوق الرسم. صفّق 3 مرات، أقوى فأقوى، ثم انقر على <span class="ab">⏸ إيقاف مؤقت</span>. ارسم ما تراه:</p>
+  <div class="chart" style="height:28mm"></div>
+
+  <h3>📊 أنواع الرسوم البيانية</h3>
+  <p>جرّب أزرار <b>خط</b>، <b>أعمدة</b>، <b>نقاط</b>، <b>مساحة</b> و<b>وقت حقيقي</b>. الذي أقرؤه أفضل: ……………………</p>
+  <div class="tip xp"><b>🧑‍🔬 للكبار:</b> زر <b>ملاحظة</b> يضيف علامة على الرسم، و<b>PNG</b> يحفظه صورة، و<b>CSV</b> جدولًا نفتحه في برنامج جداول.</div>
+  <div class="foot"><span>Workshop DIY · workshop-diy.org</span><span>تحكّم في micro:bit · 10</span></div>
+</section>
+
+<!-- ================================================================ 11. الورقة 8 -->
+<section class="page">
+  <div class="top"><img src="assets/logo-wdiy.svg" alt=""><span class="tag s2">الحصة 2 · الورقة 8</span></div>
+  <div class="eyebrow" style="color:var(--orange)">تبويب 📈 الرسم البياني · تسجيل</div>
+  <h2>العالِم الصغير</h2>
+  <div class="name"><span>الاسم:</span><span>الفريق:</span></div>
+
+  <div class="tip kid" style="font-size:12.5pt">🔬 العالِم يطرح <b>سؤالًا</b>، ويضع <b>فرضية</b>، و<b>يقيس</b>، ثم <b>يستنتج</b>. دورك!</div>
+
+  <h3>❓ السؤال</h3>
+  <p class="kid">إذا أبقيت micro:bit في يديّ المغلقتين، هل ترتفع درجة حرارته؟ وبكم، في دقيقتين؟</p>
+  <h3>💭 فرضيتي</h3>
+  <p class="kid">أظن أنها سوف <span class="chk"></span> ترتفع <span class="chk"></span> تنخفض <span class="chk"></span> تبقى كما هي، بـ ……… درجات.</p>
+
+  <h3>📏 القياس</h3>
+  <p>اختر <b>Temp</b> (الحرارة) وحده، وانقر على <span class="ab">⏺ تسجيل</span>، وأغلق يديك على البطاقة. كل 30 ثانية، يقرأ زميلك درجة الحرارة.</p>
+  <table>
+    <tr><th>الوقت</th><th>0 ث</th><th>30 ث</th><th>دقيقة</th><th>دقيقة ونصف</th><th>دقيقتان</th></tr>
+    <tr><td class="kid">درجة الحرارة (°C)</td><td class="write"></td><td></td><td></td><td></td><td></td></tr>
+  </table>
+  <p style="margin-top:2mm">ثم انقر على <b>إيقاف التسجيل</b> و<span class="ab">▶ إعادة</span>: يعيد الرسم عرض تجربتك.</p>
+
+  <h3>✏️ أرسم منحناي</h3>
+  <svg viewBox="0 0 520 170" style="width:100%;height:auto;direction:ltr">
+    <g stroke="#c4d9f2" stroke-width="1.5"><line x1="60" x2="510" y1="20" y2="20"/><line x1="60" x2="510" y1="55" y2="55"/><line x1="60" x2="510" y1="90" y2="90"/><line x1="60" x2="510" y1="125" y2="125"/>
+      <line x1="60" x2="60" y1="10" y2="140"/><line x1="172" x2="172" y1="10" y2="140"/><line x1="285" x2="285" y1="10" y2="140"/><line x1="397" x2="397" y1="10" y2="140"/><line x1="510" x2="510" y1="10" y2="140"/></g>
+    <line x1="60" x2="510" y1="140" y2="140" stroke="#1d2552" stroke-width="2.5"/><line x1="60" x2="60" y1="8" y2="140" stroke="#1d2552" stroke-width="2.5"/>
+    <g font-family="JetBrains Mono" font-size="13" fill="#1d2552"><text x="60" y="160" text-anchor="middle">0 s</text><text x="172" y="160" text-anchor="middle">30 s</text><text x="285" y="160" text-anchor="middle">1 min</text><text x="397" y="160" text-anchor="middle">1 min 30</text><text x="500" y="160" text-anchor="middle">2 min</text>
+      <text x="8" y="18">°C</text></g>
+  </svg>
+  <h3>✅ استنتاجي</h3>
+  <p class="kid">درجة الحرارة ……………………… بـ ……… درجات. فرضيتي كانت <span class="chk"></span> صحيحة <span class="chk"></span> خاطئة.</p>
+  <div class="tip xp"><b>🧑‍🔬 للكبار:</b> أعد التجربة مع الضوء (اليد موضوعة، ثم مرفوعة). صدّر بصيغة <b>CSV</b> وارسم المنحنى في برنامج جداول.</div>
+  <div class="foot"><span>Workshop DIY · workshop-diy.org</span><span>تحكّم في micro:bit · 11</span></div>
+</section>
+
+<!-- ================================================================ 12. الورقة 9 -->
+<section class="page">
+  <div class="top"><img src="assets/logo-wdiy.svg" alt=""><span class="tag s3">الحصة 3 · الورقة 9</span></div>
+  <div class="eyebrow" style="color:var(--purple)">تبويب ⚙️ المحركات</div>
+  <h2>المحركات</h2>
+  <div class="name"><span>الاسم:</span><span>الفريق:</span></div>
+
+  <div class="tip kid" style="font-size:12.5pt">⚙️ <b>المحرك المؤازر</b> (سيرفو) لا يدور بلا توقف: يذهب إلى <b>زاوية</b> محددة، من <b>0°</b> إلى <b>180°</b>، ويبقى فيها. اختر الزاوية بالشريط، ثم انقر على <b>تحريك</b>. زر <b>إيقاف</b> يحرّره.</div>
+  <p style="margin-top:2mm">ليس عندك محرك؟ افتح أيضًا تبويب <b>ثلاثي الأبعاد</b> واختر <b>🦾 Robot Arm</b>: الذراع تتحرك مع أشرطتك!</p>
+
+  <h3>📐 ارسم الإبرة لكل زاوية</h3>
+  <div class="grid3" style="text-align:center" id="gauges"></div>
+  <p class="kid" style="margin-top:2mm">0° و 180° ……………………… . و 90° ……………………… .</p>
+
+  <h3>🤖 المهام</h3>
+  <table>
+    <tr><td style="width:10mm"><span class="chk"></span></td><td><b>ماسحة الزجاج:</b> حرّك السيرفو 1 من 0° إلى 180° ثم أرجعه، 3 مرات.</td></tr>
+    <tr><td><span class="chk"></span></td><td><b>الذراع التي تحيّي:</b> مع Robot Arm، ارفع الذراع (سيرفو 2)، ثم أدرها (سيرفو 1).</td></tr>
+    <tr><td><span class="chk"></span></td><td><b>الساعة:</b> جد الزاوية التي تشبه الساعة الثالثة، ثم التاسعة. زاويتاي: ……… و ……… </td></tr>
+  </table>
+  <div class="tip xp" style="margin-top:3mm"><b>🧑‍🔬 للكبار:</b> في وضع <b>خبير</b>، <b>الضبط الدقيق</b> يصحّح محركًا مائلًا قليلًا. ونرى أيضًا المنفذ الموصول به: P1 أو P2.</div>
+  <div class="foot"><span>Workshop DIY · workshop-diy.org</span><span>تحكّم في micro:bit · 12</span></div>
+</section>
+
+<!-- ================================================================ 13. الورقة 10 -->
+<section class="page">
+  <div class="top"><img src="assets/logo-wdiy.svg" alt=""><span class="tag s3">الحصة 3 · الورقة 10</span></div>
+  <div class="eyebrow" style="color:var(--blue)">تبويب 🎮 لوحة الألعاب</div>
+  <h2>لوحة الألعاب</h2>
+  <div class="name"><span>الاسم:</span><span>الفريق:</span></div>
+
+  <div class="tip kid" style="font-size:12.5pt">🎮 كل سهم في لوحة الألعاب (<b>D-PAD CONTROLLER</b>) يظهر على micro:bit. والزر الأحمر الكبير <b>إطلاق</b> يصنع انفجارًا من الأضواء!</div>
+
+  <h3>🧑‍✈️ المتاهة البشرية</h3>
+  <p class="kid"><b>القائد</b> يجلس أمام الحاسوب. <b>الروبوت</b> يمسك micro:bit ويتقدّم على الشبكة (مرسومة على الأرض، أو بقطعة على هذه الورقة). الروبوت لا يفعل إلا ما يُظهره السهم: مربعًا واحدًا في كل مرة. ممنوع أن يلمس المربعات الرمادية!</p>
+  <div style="display:flex;gap:8mm;align-items:flex-start;margin-top:2mm">
+    <div class="maze" id="maze"></div>
+    <div style="flex:1">
+      <p class="kid">اكتب أسهم طريقك:</p>
+      <div style="border-bottom:1.5px dashed var(--soft);height:10mm"></div>
+      <div style="border-bottom:1.5px dashed var(--soft);height:10mm"></div>
+      <div style="border-bottom:1.5px dashed var(--soft);height:10mm"></div>
+      <p class="kid" style="margin-top:3mm">عدد الأسهم: ……… <br>الأقصر في القسم: ………</p>
+      <p class="kid">عند الوصول، اضغط على <b>إطلاق</b> 🎆</p>
+    </div>
+  </div>
+  <p class="kid" style="margin-top:3mm">🔄 <b>نتبادل الأدوار:</b> الروبوت يصبح القائد. ارسم متاهتك على ظهر الورقة، بمربعات رمادية، وتحدَّ الفريق الآخر!</p>
+
+  <h3>🧠 شيفرة الأسهم</h3>
+  <p class="kid">يرسل القائد 4 أسهم، واحدًا بعد الآخر (ثم 6، للأبطال!). زميله ينظر إلى micro:bit فقط، ثم يكتب الشيفرة. كل سهم صحيح بنقطة!</p>
+  <table>
+    <tr><th style="width:22%">الجولة</th><th>السهم 1</th><th>2</th><th>3</th><th>4</th><th style="width:18%">النقاط</th></tr>
+    <tr><td class="kid">1</td><td class="write"></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td class="kid">2</td><td class="write"></td><td></td><td></td><td></td><td></td></tr>
+  </table>
+  <div class="foot"><span>Workshop DIY · workshop-diy.org</span><span>تحكّم في micro:bit · 13</span></div>
+</section>
+
+<!-- ================================================================ 14. الورقة 11 -->
+<section class="page">
+  <div class="top"><img src="assets/logo-wdiy.svg" alt=""><span class="tag s3">الحصة 3 · الورقة 11</span></div>
+  <div class="eyebrow" style="color:var(--pink)">تبويب 🎲 ثلاثي الأبعاد</div>
+  <h2>الروبوتات ثلاثية الأبعاد</h2>
+  <div class="name"><span>الاسم:</span><span>الفريق:</span></div>
+
+  <div class="tip kid" style="font-size:12.5pt">🎲 في تبويب ثلاثي الأبعاد، اختر نموذجًا من القائمة. مع <b>مزامنة مباشرة</b> مفعّلة، يطيع micro:bit الحقيقي. اسحب بالفأرة لتدور حوله.</div>
+
+  <table style="margin-top:3mm">
+    <tr><th style="width:32%">النموذج</th><th>المهمة</th><th style="width:18mm">تمّ</th></tr>
+    <tr><td class="kid">🎲 micro:bit V2</td><td>أمِل البطاقة، اضغط على A و B، أرسل قلبًا: هل يفعل التوأم مثلك؟</td><td><span class="chk"></span></td></tr>
+    <tr><td class="kid">🚗 Robot Buggy<br><span style="font-size:10pt;color:var(--soft)">السيارة الروبوت</span></td><td>أمِل البطاقة <b>لتوجيه العجلات</b>. في المحركات، السيرفو 1 يضبط <b>السرعة</b> (أكثر من 90°: إلى الأمام). شغّل <b>المصابيح</b> بالزر A… أو بتغطية الأضواء!</td><td><span class="chk"></span></td></tr>
+    <tr><td class="kid">🦾 Robot Arm<br><span style="font-size:10pt;color:var(--soft)">الذراع الروبوت</span></td><td>في المحركات: السيرفو 1 يدير القاعدة، والسيرفو 2 يحرّك الذراع. اجعلها تلمس الأرض.</td><td><span class="chk"></span></td></tr>
+    <tr><td class="kid">🎯 Balance Game<br><span style="font-size:10pt;color:var(--soft)">لعبة التوازن</span></td><td>أمِل البطاقة لتدحرج الكرة إلى الهدف. الأهداف التي بلغتها: ………</td><td><span class="chk"></span></td></tr>
+    <tr><td class="kid">🌦️ Weather Station<br><span style="font-size:10pt;color:var(--soft)">محطة الطقس</span></td><td>دفّئ البطاقة، غطِّ الضوء، أحدث ضجيجًا: ما الذي يتغيّر في المحطة؟ ……………………………</td><td><span class="chk"></span></td></tr>
+  </table>
+
+  <h3>🏆 نموذجي المفضّل</h3>
+  <p class="kid">إنه ………………………… لأن ……………………………………………………………</p>
+  <p class="kid">لو استطعت اختراع نموذج ثلاثي الأبعاد، لكان: ……………………………………………………</p>
+  <div class="box" style="flex:1;margin-top:2mm;max-height:72mm"><p class="kid" style="margin:0">✏️ أرسمه، مع أسهم نحو ما يتحرك. بجانب كل سهم، أكتب المستشعر أو الزر الذي يحرّكه.</p></div>
+  <div class="foot"><span>Workshop DIY · workshop-diy.org</span><span>تحكّم في micro:bit · 14</span></div>
+</section>
+
+<!-- ================================================================ 15. الورقة 12 -->
+<section class="page">
+  <div class="top"><img src="assets/logo-wdiy.svg" alt=""><span class="tag s3">الحصة 3 · الورقة 12</span></div>
+  <div class="eyebrow" style="color:var(--green)">تبويب ✨ المزيد</div>
+  <h2>المزيد!</h2>
+  <div class="name"><span>الاسم:</span><span>الفريق:</span></div>
+
+  <div class="tip kid" style="font-size:12pt">✨ في <b>تحكم ممتع</b>، كل أداة تفعل شيئًا على micro:bit. خمّن أولًا، ثم جرّب!</div>
+
+  <table style="margin-top:3mm">
+    <tr><th style="width:28%">الأداة</th><th>أخمّن ما تفعله البطاقة</th><th>ما تفعله حقًا</th></tr>
+    <tr><td class="kid">🔘 زر «اضغط!»</td><td class="write"></td><td></td></tr>
+    <tr><td class="kid">⏻ مفتاح</td><td class="write"></td><td></td></tr>
+    <tr><td class="kid">🎚️ شريط التمرير</td><td class="write"></td><td></td></tr>
+    <tr><td class="kid">🔢 لوحة المفاتيح</td><td class="write"></td><td></td></tr>
+    <tr><td class="kid">🕹️ عصا التحكم</td><td class="write"></td><td></td></tr>
+  </table>
+  <h3>🎚️ الشريط المقياس</h3>
+  <p>ضع <b>شريط التمرير</b> على كل قيمة، وانظر إلى micro:bit، ولوّن الأضواء المضيئة.</p>
+  <div style="display:flex;justify-content:space-between;text-align:center;direction:ltr">
+    <div><div class="g5 md"></div><p class="kid" style="margin:1mm 0 0">0</p></div>
+    <div><div class="g5 md"></div><p class="kid" style="margin:1mm 0 0">25</p></div>
+    <div><div class="g5 md"></div><p class="kid" style="margin:1mm 0 0">50</p></div>
+    <div><div class="g5 md"></div><p class="kid" style="margin:1mm 0 0">75</p></div>
+    <div><div class="g5 md"></div><p class="kid" style="margin:1mm 0 0">100</p></div>
+  </div>
+  <p class="kid" style="margin-top:2mm">يشبه: <span class="chk"></span> مقياس الوقود <span class="chk"></span> ميزان الحرارة <span class="chk"></span> شيئًا آخر: ……………</p>
+
+  <div class="tip xp" style="margin-top:2mm"><b>🧑‍🔬 للكبار · وضع الخبير</b><br>
+  <span class="chk"></span>يظهر تبويب <b>🔧 اختبار</b>: نرسل فيه أوامر «خامًا». جرّب <span class="mono">PING</span>: تجيب البطاقة <span class="mono">PONG</span>.<br>
+  <span class="chk"></span>في المزيد، قسم <b>الصوت والوقت والعشوائي</b> فيه صفّارة وساعة توقيت وسحب عشوائي.<br>
+  <span class="chk"></span>في برنامجك الخاص على MakeCode، السطر <span class="mono" dir="ltr">serial.writeLine("GRAPH:Score:" + score)</span> يضيف منحنى جديدًا إلى تبويب الرسم البياني (أمثلة في <b>MakeCode Examples</b>).</div>
+  <div class="foot"><span>Workshop DIY · workshop-diy.org</span><span>تحكّم في micro:bit · 15</span></div>
+</section>
+
+<!-- ================================================================ 16. الورقة 13 -->
+<section class="page">
+  <div class="top"><img src="assets/logo-wdiy.svg" alt=""><span class="tag s3">الحصة 3 · الورقة 13</span></div>
+  <div class="eyebrow" style="color:var(--green)">دورك الآن!</div>
+  <h2>التحدي الكبير</h2>
+  <div class="name"><span>الاسم:</span><span>الفريق:</span></div>
+  <p>كل تحدٍّ ناجح يربح نجمة ★. الفريق صاحب أكثر النجوم يفوز!</p>
+
+  <div class="grid3" style="margin-top:2mm">
+    <div class="box" style="text-align:center"><div class="emoji" style="font-size:22pt">💬</div><h3 style="margin:1mm 0">الرسالة السرية</h3><p class="kid" style="font-size:11.5pt">أرسل اسمك. على جارك أن يقرأه على البطاقة، دون أن ينظر إلى الشاشة.</p><p style="font-size:18pt;margin:0">☆</p></div>
+    <div class="box" style="text-align:center"><div class="emoji" style="font-size:22pt">🎨</div><h3 style="margin:1mm 0">الفنّان</h3><p class="kid" style="font-size:11.5pt">ارسم حيوانًا بالأضواء الخمسة والعشرين. والآخرون يخمّنون ما هو!</p><p style="font-size:18pt;margin:0">☆</p></div>
+    <div class="box" style="text-align:center"><div class="emoji" style="font-size:22pt">🥁</div><h3 style="margin:1mm 0">الطبّال</h3><p class="kid" style="font-size:11.5pt">في الرسم البياني، اصنع <b>ثلاث قمم</b> صوت بنفس الارتفاع.</p><p style="font-size:18pt;margin:0">☆</p></div>
+    <div class="box" style="text-align:center"><div class="emoji" style="font-size:22pt">🤫</div><h3 style="margin:1mm 0">الصمت الذهبي</h3><p class="kid" style="font-size:11.5pt">يحافظ الفريق كله على الصوت في مستوى صمت القسم (الورقة 5) طوال 10 ثوانٍ.</p><p style="font-size:18pt;margin:0">☆</p></div>
+    <div class="box" style="text-align:center"><div class="emoji" style="font-size:22pt">🎯</div><h3 style="margin:1mm 0">لاعب التوازن</h3><p class="kid" style="font-size:11.5pt">في Balance Game، أوصل الكرة إلى 3 أهداف متتالية.</p><p style="font-size:18pt;margin:0">☆</p></div>
+    <div class="box" style="text-align:center"><div class="emoji" style="font-size:22pt">🧭</div><h3 style="margin:1mm 0">المستكشف</h3><p class="kid" style="font-size:11.5pt">جد شيئًا في القاعة يقع في الشمال تمامًا، بفارق 10 على الأكثر.</p><p style="font-size:18pt;margin:0">☆</p></div>
+  </div>
+
+  <h3>💬 ما تعلّمته</h3>
+  <p class="kid">يتكلّم micro:bit مع الحاسوب بـ …………………… .</p>
+  <p class="kid">تحوّل المستشعرات الضوء والصوت إلى …………………… .</p>
+  <p class="kid">الصوت من 0 (الصمت) إلى …………… (قوي جدًا).</p>
+  <p class="kid">يدور المحرك المؤازر من 0° إلى …………… .</p>
+  <p class="kid">ما أعجبني أكثر: ……………………………………………………………………………</p>
+  <div class="foot"><span>Workshop DIY · workshop-diy.org</span><span>تحكّم في micro:bit · 16</span></div>
+</section>
+
+<!-- ================================================================ 17. الشهادة -->
+<section class="page">
+  <div class="cert">
+    <img src="assets/logo-wdiy.svg" alt="Workshop DIY" style="height:30mm">
+    <div class="eyebrow" style="color:var(--green);margin-top:8mm">ورشة micro:bit V2 · تحكّم في micro:bit</div>
+    <h2>شهادة</h2>
+    <p class="kid" style="font-size:18pt;margin-top:4mm">قائد micro:bit</p>
+    <p class="kid" style="font-size:13pt;margin-top:8mm">تُمنح إلى</p>
+    <div class="line"></div>
+    <p class="kid" style="font-size:13pt;max-width:140mm">الذي تحكّم في micro:bit بدون أسلاك، بالبلوتوث، وقاس الحرارة والضوء والصوت والشمال، ورسم بيانات، وحرّك محركات وروبوتات.</p>
+    <div style="display:flex;gap:6mm;align-items:center;margin:8mm 0 6mm;font-size:11pt" class="kid">
+      <span><span class="emoji">🌱</span> الحصة 1 <span class="chk"></span></span><span><span class="emoji">🔬</span> الحصة 2 <span class="chk"></span></span><span><span class="emoji">🤖</span> الحصة 3 <span class="chk"></span></span>
+    </div>
+    <div style="display:flex;gap:8mm;align-items:center;margin:0 0 6mm">
+      <img src="assets/robot-calm.svg" alt="" style="height:16mm"><div class="g5 lit sm" data-img="HEART"></div><img src="assets/robot-wow.svg" alt="" style="height:16mm"><div class="g5 lit sm" data-img="SMILE"></div><img src="assets/robot-loud.svg" alt="" style="height:16mm">
+    </div>
+    <div style="display:flex;gap:20mm;width:80%;justify-content:space-between;font:700 11pt var(--kid)">
+      <div style="flex:1;border-top:2px solid var(--soft);padding-top:2mm">التاريخ</div>
+      <div style="flex:1;border-top:2px solid var(--soft);padding-top:2mm">المنشّط</div>
+    </div>
+    <p style="margin-top:8mm;color:var(--soft);font-size:10pt">workshop-diy.org</p>
+  </div>
+</section>
+
+<script>
+// 25 cells in every 5x5 screen; data-img lights a picture
+const IMG={HEART:['.#.#.','#####','#####','.###.','..#..'],SMILE:['.....','.#.#.','.....','#...#','.###.']};
+document.querySelectorAll('.g5').forEach(g=>{ const rows=IMG[g.dataset.img]; for(let i=0;i<25;i++){ const c=document.createElement('i'); if(rows && rows[Math.floor(i/5)][i%5]==='#') c.className='on'; g.appendChild(c); } });
+// servo gauges to draw in (sheet 9)
+const GL=document.documentElement.dataset.angle||'angle';
+const G=document.getElementById('gauges');
+if(G) [0,45,90,135,180,null].forEach(a=>{ G.insertAdjacentHTML('beforeend',`<div><svg viewBox="0 0 160 95" style="width:46mm;direction:ltr"><path d="M10 85 A70 70 0 0 1 150 85" fill="none" stroke="#c4d9f2" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="80" cy="85" r="7" fill="#1d2552"/><g font-family="JetBrains Mono" font-size="11" fill="#5e6a90"><text x="2" y="95">0°</text><text x="72" y="10">90°</text><text x="134" y="95">180°</text></g></svg>
+  <p class="kid" style="margin:0">${a===null?GL+' : ………':a+'°'}</p></div>`); });
+// maze (sheet 10): R = robot start, S = star, # = grey wall
+const M=['R..#..','.#.#.#','.#...#','..##..','#.....','..#.#S'];
+const mz=document.getElementById('maze');
+if(mz) M.join('').split('').forEach(c=>{ const i=document.createElement('i'); if(c==='#') i.className='w'; if(c==='R') i.textContent='🤖'; if(c==='S') i.textContent='⭐'; mz.appendChild(i); });
+</script>
+</body>
+</html>

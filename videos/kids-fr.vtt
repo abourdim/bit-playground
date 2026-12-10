@@ -1,0 +1,190 @@
+WEBVTT
+
+00:00:01.699 --> 00:00:02.452
+Salut !
+
+00:00:02.997 --> 00:00:08.713
+Aujourd'hui, on va piloter un micro:bit depuis l'ordinateur, sans aucun fil, avec le Playground !
+
+00:00:11.079 --> 00:00:12.666
+Voici le micro:bit.
+
+00:00:13.210 --> 00:00:15.140
+C'est un tout petit ordinateur.
+
+00:00:15.698 --> 00:00:23.240
+Il a vingt-cinq lumières, deux boutons, et plein de sens, comme toi : il sent la chaleur, la lumière, le son, et les mouvements.
+
+00:00:23.799 --> 00:00:26.488
+Il faut la version deux, celle qui a un micro.
+
+00:00:28.859 --> 00:00:30.985
+Mais comment parle-t-il à l'ordinateur ?
+
+00:00:31.530 --> 00:00:32.920
+Avec le Bluetooth !
+
+00:00:33.466 --> 00:00:36.573
+Ce sont des ondes radio invisibles, comme un talkie-walkie.
+
+00:00:37.118 --> 00:00:41.216
+Le micro:bit envoie ce qu'il sent, et l'ordinateur lui répond avec des ordres.
+
+00:00:41.762 --> 00:00:44.158
+Dans les deux sens, et sans aucun fil !
+
+00:00:46.519 --> 00:00:49.588
+Un adulte a déjà mis le bon programme dans le micro:bit.
+
+00:00:50.133 --> 00:00:52.480
+Quand il est prêt, il affiche une croix.
+
+00:00:53.025 --> 00:00:58.411
+Ouvre le Playground dans Chrome ou Edge, clique sur Connecter, et choisis ton micro:bit dans la liste.
+
+00:00:58.969 --> 00:01:01.622
+La croix devient une coche : vous êtes connectés !
+
+00:01:03.987 --> 00:01:05.770
+Premier onglet : Commandes.
+
+00:01:06.314 --> 00:01:10.364
+Écris un message, clique sur Envoyer, et il défile sur les lumières !
+
+00:01:10.910 --> 00:01:16.540
+Tu peux aussi dessiner sur les LEDs, afficher un cœur, ou faire de la musique, avec un bip ou une mélodie.
+
+00:01:18.887 --> 00:01:20.988
+Deuxième onglet : Capteurs.
+
+00:01:21.533 --> 00:01:25.424
+Ici, le micro:bit te dit ce qu'il sent, dix fois par seconde.
+
+00:01:25.982 --> 00:01:27.863
+La température, en degrés.
+
+00:01:28.408 --> 00:01:31.257
+La lumière, de zéro à deux cent cinquante-cinq.
+
+00:01:31.803 --> 00:01:34.688
+Le son, de zéro à deux cent cinquante-cinq aussi.
+
+00:01:35.234 --> 00:01:37.311
+Et le mouvement, quand tu le bouges.
+
+00:01:39.667 --> 00:01:41.168
+Fais des expériences !
+
+00:01:41.725 --> 00:01:45.934
+Garde le micro:bit au chaud dans ta main : la température monte, tout doucement.
+
+00:01:46.480 --> 00:01:50.076
+Cache les lumières avec ta main : la lumière descend presque à zéro.
+
+00:01:50.622 --> 00:01:52.834
+Tape dans tes mains : le son fait un bond !
+
+00:01:53.379 --> 00:01:55.640
+Et secoue-le : le mouvement s'affole.
+
+00:01:58.023 --> 00:02:02.134
+Onglet 3D : voici ton micro:bit, en relief, sur l'écran.
+
+00:02:02.679 --> 00:02:06.165
+Penche la carte dans ta main, et celle de l'écran se penche pareil !
+
+00:02:06.711 --> 00:02:08.273
+C'est ton jumeau numérique.
+
+00:02:10.619 --> 00:02:14.118
+Onglet Moteurs : ici, on fait bouger des servomoteurs.
+
+00:02:14.662 --> 00:02:19.043
+Un servomoteur tourne jusqu'à un angle précis, de zéro à cent quatre-vingts degrés.
+
+00:02:19.589 --> 00:02:23.663
+On choisit l'angle, on clique sur Bouger, et le bras du robot se lève !
+
+00:02:24.209 --> 00:02:25.305
+Pas de moteur ?
+
+00:02:25.863 --> 00:02:28.186
+Le bras robot en 3D bouge quand même.
+
+00:02:30.559 --> 00:02:31.986
+Et voici la manette !
+
+00:02:32.531 --> 00:02:36.814
+Chaque flèche que tu touches s'affiche sur le micro:bit : en haut, à droite, en bas.
+
+00:02:37.359 --> 00:02:41.470
+Avec un copain, jouez au labyrinthe : l'un pilote, l'autre est le robot !
+
+00:02:42.016 --> 00:02:43.542
+Et le gros bouton FEU ?
+
+00:02:44.087 --> 00:02:45.748
+Une explosion de lumières !
+
+00:02:48.099 --> 00:02:51.928
+Onglet Graphique : chaque capteur devient une ligne qui avance avec le temps.
+
+00:02:52.473 --> 00:02:55.273
+Quand c'est calme, la ligne du son reste plate.
+
+00:02:55.831 --> 00:02:56.646
+Clap !
+
+00:02:57.191 --> 00:02:59.329
+Un grand pic, comme une montagne.
+
+00:02:59.875 --> 00:03:03.116
+Tu peux même enregistrer ton expérience, puis la rejouer.
+
+00:03:05.471 --> 00:03:06.653
+À toi de jouer !
+
+00:03:07.198 --> 00:03:08.589
+Voici trois défis.
+
+00:03:09.134 --> 00:03:10.880
+Un : le message secret.
+
+00:03:11.438 --> 00:03:14.630
+Envoie ton prénom, et ton voisin doit le lire sur la carte.
+
+00:03:15.176 --> 00:03:16.726
+Deux : l'artiste.
+
+00:03:17.284 --> 00:03:19.789
+Dessine un animal avec les vingt-cinq lumières.
+
+00:03:20.335 --> 00:03:21.922
+Trois : le batteur.
+
+00:03:22.480 --> 00:03:25.561
+Dans Graphique, fais trois pics de son de la même hauteur !
+
+00:03:27.931 --> 00:03:29.555
+Pas de micro:bit sous la main ?
+
+00:03:30.099 --> 00:03:31.257
+Pas de problème !
+
+00:03:31.803 --> 00:03:37.151
+Dans l'onglet Graphique, clique sur Simuler : de fausses mesures arrivent, comme si la carte était là.
+
+00:03:37.697 --> 00:03:41.257
+Et dans l'onglet 3D, la carte se fait tourner avec la souris.
+
+00:03:43.623 --> 00:03:44.511
+Bravo !
+
+00:03:45.068 --> 00:03:49.143
+Maintenant, tu sais piloter un micro:bit sans fil, et lire ce qu'il sent.
+
+00:03:49.688 --> 00:03:52.979
+Retrouve le Playground et la fiche de l'atelier sur le site.
+
+00:03:53.524 --> 00:03:55.675
+À très bientôt pour un nouvel atelier !

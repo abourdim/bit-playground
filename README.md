@@ -107,6 +107,28 @@ The micro:bit will show an **X** icon — it's advertising BLE and waiting for a
 
 ---
 
+## 🧑‍🏫 Kids Workshop & Videos
+
+A ready-to-run workshop for ages 8 – 14, built on this app: **3 sessions of 1 h 30** (or pick one), 13 activity sheets covering all 8 tabs, an animator's guide, and a certificate. Every sheet works in Beginner mode; purple boxes add Expert mode for older kids.
+
+| | 🇫🇷 Français | 🇬🇧 English | 🇸🇦 العربية |
+|---|---|---|---|
+| 📄 Printable booklet (A4) | [atelier-fr.html](atelier-fr.html) · [PDF](atelier-fr.pdf) | [atelier-en.html](atelier-en.html) · [PDF](atelier-en.pdf) | [atelier-ar.html](atelier-ar.html) · [PDF](atelier-ar.pdf) |
+| 🎬 Kids video (~4 min) | [kids-fr.mp4](videos/kids-fr.mp4) | [kids-en.mp4](videos/kids-en.mp4) | [kids-ar.mp4](videos/kids-ar.mp4) |
+| 💬 Subtitles | [srt](videos/kids-fr.srt) · [vtt](videos/kids-fr.vtt) | [srt](videos/kids-en.srt) · [vtt](videos/kids-en.vtt) | [srt](videos/kids-ar.srt) · [vtt](videos/kids-ar.vtt) |
+
+| Session | Sheets |
+|---|---|
+| 🌱 1 · Discover | Senses & Bluetooth · Connecting · Controls (message, LED drawing, sounds) · Buttons, pins & the human chain |
+| 🔬 2 · Measure | Guess-then-measure & calibration · Compass · Reading a graph · A real experiment with Record / Replay |
+| 🤖 3 · Build & play | Servo angles · GamePad human maze · 3D robots (Buggy, Arm, Balance, Weather) · Fun controls & Expert mode · The big challenge |
+
+No servo? The 3D **Robot Arm** and **Robot Buggy** follow the Motors sliders. No board? **Simulate** in the Graph tab.
+
+**Rebuilding the videos** (`video-src/`): `python video-src/make_audio.py <fr|en|ar> <workdir>` makes the narration (edge-tts) and timeline from `narration-<lang>.json`, then `node video-src/render.mjs --lang <fr|en|ar> --audio <workdir>/narration-<lang>.wav` renders `videos/kids-<lang>.mp4` from `scenes.html` (Playwright + ffmpeg). On-screen text for EN/AR is in `scenes-i18n.js`.
+
+---
+
 ## 🧭 Tabs Guide
 
 ### 🎛️ Controls (Tab 1)

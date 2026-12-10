@@ -1,0 +1,70 @@
+{
+ "lang": "fr",
+ "voice": "fr-FR-RemyMultilingualNeural",
+ "rate": "+2%",
+ "pitch": "+30Hz",
+ "say": {
+  "micro:bit": "micro bit",
+  "3D": "trois D",
+  "LEDs": "lèdes",
+  "workshop-diy": "workshop D I Y"
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "text": "Salut ! Aujourd'hui, on va {piloter}piloter un micro:bit depuis l'ordinateur, {sans}sans aucun fil, avec le {playground}Playground !"
+  },
+  {
+   "id": "microbit",
+   "text": "{voici}Voici le micro:bit. C'est un tout petit ordinateur. Il a {leds}vingt-cinq lumières, {boutons}deux boutons, et plein de {sens}sens, comme toi : il sent la {chaleur}chaleur, la {lumiere}lumière, le {son}son, et les {mouvement}mouvements. Il faut la {deux}version deux, celle qui a un micro."
+  },
+  {
+   "id": "bluetooth",
+   "text": "Mais comment parle-t-il à l'ordinateur ? Avec le {bluetooth}Bluetooth ! Ce sont des {ondes}ondes radio invisibles, comme un talkie-walkie. Le micro:bit {envoie}envoie ce qu'il sent, et l'ordinateur lui {repond}répond avec des ordres. Dans les deux sens, et {sans}sans aucun fil !"
+  },
+  {
+   "id": "connecter",
+   "text": "Un adulte a déjà mis le bon programme dans le micro:bit. Quand il est prêt, il affiche une {croix}croix. Ouvre le Playground dans {chrome}Chrome ou Edge, clique sur {connecter}Connecter, et choisis ton micro:bit dans la {liste}liste. La croix devient une {coche}coche : vous êtes connectés !"
+  },
+  {
+   "id": "commandes",
+   "text": "Premier onglet : {commandes}Commandes. Écris un {message}message, clique sur {envoyer}Envoyer, et il {defile}défile sur les lumières ! Tu peux aussi {dessiner}dessiner sur les LEDs, afficher un {coeur}cœur, ou faire de la {musique}musique, avec un bip ou une mélodie."
+  },
+  {
+   "id": "capteurs",
+   "text": "Deuxième onglet : {capteurs}Capteurs. Ici, le micro:bit te dit ce qu'il sent, {dix}dix fois par seconde. La {temperature}température, en degrés. La {lumiere}lumière, de zéro à deux cent cinquante-cinq. Le {son}son, de zéro à deux cent cinquante-cinq aussi. Et le {mouvement}mouvement, quand tu le bouges."
+  },
+  {
+   "id": "experiences",
+   "text": "Fais des expériences ! {main}Garde le micro:bit au chaud dans ta main : la température monte, tout doucement. {cache}Cache les lumières avec ta main : la lumière descend presque à zéro. {tape}Tape dans tes mains : le son fait un bond ! Et {secoue}secoue-le : le mouvement s'affole."
+  },
+  {
+   "id": "troisd",
+   "text": "Onglet {troisd}3D : voici ton micro:bit, en relief, sur l'écran. {penche}Penche la carte dans ta main, et celle de l'écran se penche {pareil}pareil ! C'est ton {jumeau}jumeau numérique."
+  },
+  {
+   "id": "moteurs",
+   "text": "Onglet {moteurs}Moteurs : ici, on fait bouger des servomoteurs. Un servomoteur tourne jusqu'à un {angle}angle précis, de {zero}zéro à {cent}cent quatre-vingts degrés. On choisit l'angle, on clique sur {bouger}Bouger, et le {bras}bras du robot se lève ! {pasmoteur}Pas de moteur ? Le bras robot en 3D bouge quand même."
+  },
+  {
+   "id": "manette",
+   "text": "Et voici la {manette}manette ! Chaque {fleche}flèche que tu touches s'affiche sur le micro:bit : en {haut}haut, à {droite}droite, en {bas}bas. Avec un copain, jouez au {labyrinthe}labyrinthe : l'un pilote, l'autre est le robot ! Et le gros bouton {feu}FEU ? Une explosion de lumières !"
+  },
+  {
+   "id": "graphique",
+   "text": "Onglet {graphique}Graphique : chaque capteur devient une {ligne}ligne qui avance avec le temps. Quand c'est calme, la ligne du son reste {plate}plate. {clap}Clap ! Un grand pic, comme une {montagne}montagne. Tu peux même {enregistrer}enregistrer ton expérience, puis la {rejouer}rejouer."
+  },
+  {
+   "id": "defis",
+   "text": "À toi de {jouer}jouer ! Voici trois défis. {message}Un : le message secret. Envoie ton prénom, et ton voisin doit le lire sur la carte. {artiste}Deux : l'artiste. Dessine un animal avec les vingt-cinq lumières. {batteur}Trois : le batteur. Dans Graphique, fais trois pics de son de la même hauteur !"
+  },
+  {
+   "id": "sanscarte",
+   "text": "Pas de micro:bit sous la main ? {pas}Pas de problème ! Dans l'onglet Graphique, clique sur {simuler}Simuler : de fausses mesures arrivent, comme si la carte était là. Et dans l'onglet 3D, la carte se fait {tourner}tourner avec la souris."
+  },
+  {
+   "id": "outro",
+   "text": "{bravo}Bravo ! {maintenant}Maintenant, tu sais piloter un micro:bit sans fil, et lire ce qu'il sent. Retrouve le Playground et la fiche de l'atelier sur le {site}site. À très bientôt pour un nouvel atelier !"
+  }
+ ]
+}

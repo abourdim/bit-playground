@@ -1,0 +1,708 @@
+<!doctype html>
+<html lang="en" data-angle="angle">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>“Control your micro:bit” workshop · printable</title>
+<link rel="icon" href="assets/logo-wdiy.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;600;700;800&family=Inter:wght@400;500;700;800&family=JetBrains+Mono:wght@600;700&display=swap">
+<style>
+/* A4 booklet: one .page per sheet. Print from the browser (Ctrl+P), A4, margins "none", background graphics on. */
+@page{size:A4;margin:0}
+:root{
+  --ink:#1d2552; --soft:#5e6a90; --line:#c4d9f2; --sky:#e3f1ff;
+  --orange:#ff7a1a; --blue:#3f6df2; --pink:#e83e8c; --purple:#7c5cff;
+  --green:#22c55e; --yellow:#facc15; --red:#ef4444; --case:#1f2440; --app:#0b1226;
+  --kid:"Baloo Bhaijaan 2","Comic Sans MS",system-ui,sans-serif; --ui:"Inter",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html{background:#8a93ad}
+body{margin:0;color:var(--ink);font:500 11.5pt/1.45 var(--ui);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:210mm;height:297mm;margin:10mm auto;background:#fff;position:relative;overflow:hidden;padding:16mm 16mm 18mm;box-shadow:0 6px 30px rgba(0,0,0,.25);display:flex;flex-direction:column}
+@media print{html{background:#fff}.page{margin:0;box-shadow:none;break-after:page}.noprint{display:none!important}}
+.noprint{position:fixed;top:14px;right:14px;z-index:9;display:flex;gap:8px}
+.noprint a,.noprint button{font:700 14px var(--ui);background:var(--ink);color:#fff;border:0;border-radius:99px;padding:10px 18px;cursor:pointer;text-decoration:none}
+.noprint button{background:var(--orange)}
+
+/* page frame */
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:6mm}
+.top img{height:13mm}
+.tag{font:800 8.5pt var(--ui);letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--orange);padding:1.4mm 3.4mm;border-radius:99px}
+.tag.blue{background:var(--blue)} .tag.s1{background:#16a34a} .tag.s2{background:var(--blue)} .tag.s3{background:var(--purple)}
+.foot{position:absolute;left:16mm;right:16mm;bottom:8mm;display:flex;justify-content:space-between;font:500 8.5pt var(--ui);color:var(--soft);border-top:1px solid var(--line);padding-top:2mm}
+h1,h2,h3{font-family:var(--kid);line-height:1.05;margin:0}
+h2{font-size:26pt;font-weight:800}
+h3{font-size:14pt;font-weight:800;margin:5mm 0 2mm}
+.eyebrow{font:800 9pt var(--ui);letter-spacing:.12em;text-transform:uppercase;margin-bottom:1mm}
+p{margin:0 0 2.5mm}
+.name{display:flex;gap:6mm;font:700 11pt var(--kid);margin:3mm 0 4mm}
+.name span{flex:1;border-bottom:1.5px dashed var(--soft);padding-bottom:1mm}
+.box{border:2px solid var(--line);border-radius:5mm;padding:4mm 5mm}
+.tip{background:var(--sky);border-radius:4mm;padding:3mm 4.5mm;font-size:10.5pt}
+.tip b{color:var(--blue)}
+.warn{background:#fff3e8;border-inline-start:5px solid var(--orange)}
+.warn b{color:#c2570c}
+.xp{background:#f1edff;border-inline-start:5px solid var(--purple)}
+.xp b{color:#5b3fd6}
+.kid{font-family:var(--kid);font-size:13.5pt;font-weight:600;line-height:1.3}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:5mm}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4mm}
+table{border-collapse:collapse;width:100%}
+th,td{border:1.5px solid var(--line);padding:2.2mm 3mm;text-align:start;vertical-align:top}
+th{background:var(--sky);font:800 10pt var(--ui)}
+.write{height:11mm}
+.num{font:800 10pt var(--mono)}
+.mono{font-family:var(--mono);font-variant-ligatures:none}
+.chk{display:inline-block;width:5mm;height:5mm;border:2px solid var(--ink);border-radius:1.2mm;vertical-align:-1mm;margin-inline-end:2mm}
+.emoji{font-family:"Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif;line-height:1}
+ul{margin:0 0 2mm;padding-inline-start:5mm} li{margin:.6mm 0}
+/* denser pages (guide) */
+.dense{font-size:10pt;line-height:1.38}
+.dense h3{margin:3.5mm 0 1.5mm}
+.dense th,.dense td{padding:1.4mm 2.4mm}
+.dense .tip{padding:2.4mm 3.5mm;font-size:9.5pt}
+.dense .num{white-space:nowrap}
+.steps{display:grid;grid-template-columns:1fr 1fr;gap:1.5mm 5mm;padding:0;margin:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;margin:0;padding-inline-start:7mm;position:relative}
+.steps li::before{content:counter(s);position:absolute;inset-inline-start:0;top:0;width:5mm;height:5mm;border-radius:50%;background:var(--purple);color:#fff;font:800 8pt/5mm var(--ui);text-align:center}
+
+/* the 5x5 LED screen, to colour in or printed lit */
+.g5{display:inline-grid;grid-template-columns:repeat(5,6.4mm);gap:1.4mm;background:var(--case);padding:2.6mm;border-radius:3mm;direction:ltr}
+.g5 i{width:6.4mm;height:6.4mm;border-radius:1mm;background:#fff;display:block}
+.g5.lit i{background:#4a2323}
+.g5.lit i.on{background:#ff3b30}
+.g5.md{grid-template-columns:repeat(5,5mm);gap:1.2mm;padding:2mm}
+.g5.md i{width:5mm;height:5mm}
+.g5.sm{grid-template-columns:repeat(5,4mm);gap:1mm;padding:1.8mm}
+.g5.sm i{width:4mm;height:4mm}
+/* app buttons, as they look in the Playground */
+.ab{display:inline-block;font:800 9.5pt var(--ui);color:#fff;background:var(--app);border-radius:2mm;padding:.8mm 2.6mm;white-space:nowrap}
+.ab.go{background:var(--green);color:#04210f}
+.chart{border-radius:3mm;background:var(--app);height:34mm;position:relative;overflow:hidden}
+.chart::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 6.5mm,#1e293b 6.5mm 6.8mm)}
+/* maze for the gamepad */
+.maze{display:inline-grid;grid-template-columns:repeat(6,12mm);border:2.5px solid var(--ink);direction:ltr}
+.maze i{width:12mm;height:12mm;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-style:normal;font-size:16pt}
+.maze i.w{background:#c9cbd8}
+
+/* cover */
+.cover{background:linear-gradient(180deg,var(--sky),#fff 70%)}
+.cover h1{font-size:44pt;font-weight:800;line-height:.95;margin:2mm 0 3mm}
+.cover .box{font-size:10pt;padding:3mm 4.5mm}
+.badges{display:flex;gap:2mm;flex-wrap:wrap;margin:3mm 0 4mm}
+.badges span{background:#fff;border:2px solid var(--line);border-radius:99px;padding:1mm 3mm;font:700 9pt var(--ui)}
+.toc{list-style:none;padding:0;margin:0}
+.toc li{display:flex;gap:3mm;align-items:baseline;border-bottom:1px dotted var(--line);padding:.35mm 0}
+.toc li b{font-family:var(--kid);font-size:10.5pt}
+.toc li span{margin-inline-start:auto;color:var(--soft);font-size:9pt}
+.toc li.s{border:0;padding-top:1.2mm;font:800 8.5pt var(--ui);letter-spacing:.08em;text-transform:uppercase}
+
+/* certificate */
+.cert{border:3mm solid var(--orange);border-radius:8mm;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:10mm;background:radial-gradient(circle at 50% 30%,#fff,var(--sky))}
+.cert h2{font-size:40pt;color:var(--orange)}
+.cert .line{width:70%;border-bottom:2px dashed var(--soft);height:14mm;margin:4mm auto}
+</style>
+</head>
+<body>
+<div class="noprint"><a href="index.html">← The Playground</a><button onclick="print()">🖨️ Print</button><a href="atelier-en.pdf" download>PDF</a></div>
+
+<!-- ================================================================ 1. Cover -->
+<section class="page cover">
+  <div class="top"><a href="https://workshop-diy.org"><img src="assets/logo-wdiy.svg" alt="Workshop DIY"></a><span class="tag">Printable workshop</span></div>
+  <div style="display:flex;gap:8mm;align-items:center;margin-top:0">
+    <div style="flex:1">
+      <div class="eyebrow" style="color:var(--green)">A micro:bit V2 workshop · with the micro:bit Playground</div>
+      <h1>Control your<br>micro:bit!</h1>
+      <p class="kid" style="font-size:13pt">We talk to the micro:bit from the computer, with no wires at all. We read what it feels, draw graphs, and make motors and 3D robots move.</p>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:3mm"><img src="assets/robot-wow.svg" alt="" style="height:22mm">
+      <div class="g5 lit md" data-img="HEART"></div></div>
+  </div>
+  <div class="badges"><span>👧 ages 8 – 14</span><span>⏱️ 3 sessions of 1 h 30, or pick and choose</span><span>👥 2 – 3 children per micro:bit</span><span>📡 nothing to wire</span></div>
+
+  <div class="grid2">
+    <div class="box">
+      <h3 style="margin-top:0">Children will learn</h3>
+      <ul>
+        <li>that <b>Bluetooth</b> sends messages with radio waves, both ways;</li>
+        <li>that the micro:bit has <b>sensors</b>: heat, light, sound, motion, compass, buttons, touch;</li>
+        <li>that a sensor turns the world into <b>numbers</b>, and how to read them on a <b>graph</b>;</li>
+        <li>how to run a small <b>experiment</b>: question, hypothesis, measurement, conclusion;</li>
+        <li>what an <b>angle</b> is, with a servo motor;</li>
+        <li>how to <b>drive</b>: gamepad, 3D robots, maze.</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3 style="margin-top:0">In this booklet</h3>
+      <ol class="toc">
+        <li><b>Animator's guide</b><span>p. 2-3</span></li>
+        <li class="s" style="color:#16a34a">Session 1 · Discover</li>
+        <li><b>1 · The micro:bit's senses</b><span>p. 4</span></li>
+        <li><b>2 · I connect</b><span>p. 5</span></li>
+        <li><b>3 · I control the lights</b><span>p. 6</span></li>
+        <li><b>4 · Buttons and touch</b><span>p. 7</span></li>
+        <li class="s" style="color:var(--blue)">Session 2 · Measure</li>
+        <li><b>5 · My measurements</b><span>p. 8</span></li>
+        <li><b>6 · The compass</b><span>p. 9</span></li>
+        <li><b>7 · I read a graph</b><span>p. 10</span></li>
+        <li><b>8 · Little scientist</b><span>p. 11</span></li>
+        <li class="s" style="color:var(--purple)">Session 3 · Build and play</li>
+        <li><b>9 · The motors</b><span>p. 12</span></li>
+        <li><b>10 · The gamepad</b><span>p. 13</span></li>
+        <li><b>11 · 3D robots</b><span>p. 14</span></li>
+        <li><b>12 · Even more!</b><span>p. 15</span></li>
+        <li><b>13 · The big challenge · Certificate</b><span>p. 16-17</span></li>
+      </ol>
+    </div>
+  </div>
+  <div class="tip" style="margin-top:4mm">🎬 <b>To start:</b> the video for children is at <b>abourdim.github.io/bit-playground/videos/kids-en.mp4</b> and the app at <b>abourdim.github.io/bit-playground</b></div>
+  <div class="foot"><span>Workshop DIY · workshop-diy.org</span><span>Control your micro:bit · 1</span></div>
+</section>
+
+<!-- ================================================================ 2. Guide 1 -->
+<section class="page dense">
+  <div class="top"><img src="assets/logo-wdiy.svg" alt=""><span class="tag blue">For the animator</span></div>
+  <div class="eyebrow" style="color:var(--blue)">Prepare</div>
+  <h2>Animator's guide</h2>
+
+  <div class="grid2" style="margin-top:4mm">
+    <div>
+      <h3 style="margin-top:0">Equipment per team</h3>
+      <ul>
+        <li>1 <b>micro:bit V2</b> (the V1 has no microphone) with a USB cable or a battery pack;</li>
+        <li>1 computer with <b>Chrome</b> or <b>Edge</b> and Bluetooth turned on (an Android phone with Chrome works too);</li>
+        <li>the session's sheets and coloured pencils.</li>
+      </ul>
+      <h3>Optional (session 3)</h3>
+      <ul>
+        <li>1 or 2 <b>servo motors</b> plugged into <b>P1</b> and <b>P2</b>, with a micro:bit expansion board that powers them.</li>
+        <li>Without a servo, everything still works: the <b>Robot Arm</b> and <b>Robot Buggy</b> in the 3D tab move with the sliders of the Motors tab.</li>
+      </ul>
+      <div class="tip warn"><b>⚠️ Browser:</b> Safari, Firefox, iPhones and iPads cannot do web Bluetooth. Use Chrome or Edge.</div>
+    </div>
+    <div>
+      <h3 style="margin-top:0">Before the workshop (once per board)</h3>
+      <ol class="steps" style="grid-template-columns:1fr">
+        <li>Open the Playground, click <span class="ab">🤖 Firmware</span> then <b>Copy Code</b>.</li>
+        <li>On <span class="mono">makecode.microbit.org</span>: <b>New Project</b>, the <b>{} JavaScript</b> button, select all (Ctrl+A) and paste (Ctrl+V).</li>
+        <li>Plug the board in by USB, click <b>Download</b>, drag the <span class="mono">.hex</span> file onto the <b>MICROBIT</b> drive.</li>
+        <li>The board shows a <b>cross</b>: it is ready. The program stays inside, even unplugged.</li>
+      </ol>
+      <p style="margin-top:2mm"><span class="chk"></span>Put a numbered sticker on each board and write down its name in the Bluetooth list, for example <span class="mono">BBC micro:bit [zuvog]</span>.</p>
+      <h3>Beginner mode and Expert mode</h3>
+      <p>The app starts in <b>BEGINNER</b> mode: all the sheets use it. The <b>EXPERT</b> button (under Connect) adds the <b>Bench</b> tab, the <b>Message Log</b> (the real Bluetooth messages), the buzzer frequency, motor trim and other tools. It is used in the purple “For older kids” boxes.</p>
+    </div>
+  </div>
+
+  <h3>Troubleshooting</h3>
+  <table>
+    <tr><th style="width:52mm">Problem</th><th>Solution</th></tr>
+    <tr><td>The board is not in the list</td><td>It must show the cross; if not, flash it again. A board already connected to another computer disappears: click <span class="ab">✕ Disconnect</span> over there.</td></tr>
+    <tr><td>The Connect button does nothing</td><td>Wrong browser (Safari, Firefox, iPhone) or Bluetooth turned off.</td></tr>
+    <tr><td>It disconnects</td><td>Move closer to the computer or change the batteries. The app retries by itself several times.</td></tr>
+    <tr><td>Sound stays at 0</td><td>The board is a V1: you need a V2.</td></tr>
+    <tr><td>The compass shows nothing</td><td>It only works after <b>Calibrate</b> (sheet 6).</td></tr>
+    <tr><td>No board at all</td><td>In Graph, <span class="ab">🎲 Simulate</span> sends pretend readings; the 3D tab turns with the mouse.</td></tr>
+  </table>
+  <div class="foot"><span>Workshop DIY · workshop-diy.org</span><span>Control your micro:bit · 2</span></div>
+</section>
+
+<!-- ================================================================ 3. Guide 2 -->
+<section class="page dense" style="font-size:9.6pt">
+  <div class="top"><img src="assets/logo-wdiy.svg" alt=""><span class="tag blue">For the animator</span></div>
+  <div class="eyebrow" style="color:var(--blue)">Run it</div>
+  <h2>The three sessions</h2>
+  <p style="margin-top:1mm">Each session lasts 1 h 30 and stands on its own. With only one session, run session 1. Every session starts with connecting (sheet 2).</p>
+
+  <h3 style="color:#16a34a">Session 1 · Discover</h3>
+  <table>
+    <tr><td class="num" style="width:17mm">15 min</td><td style="width:42mm"><b>Welcome + video</b></td><td>The video, then: “How does a remote control talk to the TV?”</td></tr>
+    <tr><td class="num">15 min</td><td><b>Sheet 1 · Senses</b></td><td>Match the senses; sort the messages by the way they travel.</td></tr>
+    <tr><td class="num">15 min</td><td><b>Sheet 2 · Connecting</b></td><td>Each team connects <b>its own</b> board (the sticker).</td></tr>
+    <tr><td class="num">25 min</td><td><b>Sheet 3 · The lights</b></td><td>Controls tab: message, drawing on the LEDs, icons, sounds.</td></tr>
+    <tr><td class="num">20 min</td><td><b>Sheet 4 · Buttons and touch</b></td><td>Sensors tab: buttons A and B, pins P0 P1 P2, logo, the human chain.</td></tr>
+  </table>
+  <h3 style="color:var(--blue)">Session 2 · Measure</h3>
+  <table>
+    <tr><td class="num" style="width:17mm">10 min</td><td style="width:42mm"><b>Connecting</b></td><td>Sheet 2, on their own.</td></tr>
+    <tr><td class="num">20 min</td><td><b>Sheet 5 · Measurements</b></td><td>Guess then measure; set the sound and light baselines.</td></tr>
+    <tr><td class="num">15 min</td><td><b>Sheet 6 · The compass</b></td><td>Calibrate (the fill-the-screen game), find north, measure angles.</td></tr>
+    <tr><td class="num">20 min</td><td><b>Sheet 7 · The graph</b></td><td>Read a printed graph, then make one. The graph types.</td></tr>
+    <tr><td class="num">25 min</td><td><b>Sheet 8 · Scientist</b></td><td>A real temperature experiment, with Record.</td></tr>
+  </table>
+  <h3 style="color:var(--purple)">Session 3 · Build and play</h3>
+  <table>
+    <tr><td class="num" style="width:17mm">10 min</td><td style="width:42mm"><b>Connecting</b></td><td>Sheet 2, on their own.</td></tr>
+    <tr><td class="num">15 min</td><td><b>Sheet 9 · Motors</b></td><td>Angles from 0 to 180°, with or without a servo.</td></tr>
+    <tr><td class="num">15 min</td><td><b>Sheet 10 · Gamepad</b></td><td>The human maze: one child drives, the other is the robot.</td></tr>
+    <tr><td class="num">20 min</td><td><b>Sheet 11 · 3D robots</b></td><td>Robot Buggy, Robot Arm, Balance Game, Weather Station.</td></tr>
+    <tr><td class="num">10 min</td><td><b>Sheet 12 · Even more</b></td><td>The fun controls; Expert mode for older kids.</td></tr>
+    <tr><td class="num">20 min</td><td><b>Sheet 13 + certificate</b></td><td>The big team challenge, then the certificates.</td></tr>
+  </table>
+
+  <div class="tip" style="margin-top:2.5mm"><b>✅ Answers:</b> sheet 1: heat → skin, light → eyes, sound → ears, motion → balance; TEMP and SOUND go to the computer, the heart and the melody go to the micro:bit. Sheet 2: before a cross, after a tick. Sheet 6: N 0°, E 90°, S 180°, W 270°. Sheet 7: 4 claps, the loudest at about 6 s, about 220. Sheet 9: 0° and 180° are opposite, 90° is in the middle. Sheet 13: Bluetooth, numbers, 255, 180.</div>
+  <div class="foot"><span>Workshop DIY · workshop-diy.org</span><span>Control your micro:bit · 3</span></div>
+</section>
+
+<!-- ================================================================ 4. Sheet 1 -->
+<section class="page">
+  <div class="top"><img src="assets/logo-wdiy.svg" alt=""><span class="tag s1">Session 1 · Sheet 1</span></div>
+  <div class="eyebrow" style="color:var(--green)">Bluetooth and sensors</div>
+  <h2>The micro:bit's senses</h2>
+  <div class="name"><span>Name:</span><span>Team:</span></div>
+
+  <div class="tip kid" style="font-size:12.5pt">📡 The micro:bit talks to the computer with <b>Bluetooth</b>: invisible <b>radio waves</b>, like a walkie-talkie. It <b>sends</b> what it feels, and the computer <b>answers</b> with orders.</div>
+
+  <h3>🔗 Match each micro:bit sense with yours</h3>
+  <div style="display:flex;justify-content:space-between;align-items:center;margin:2mm 6mm">
+    <div style="display:flex;flex-direction:column;gap:5mm">
+      <div class="kid"><span class="emoji">🌡️</span> heat ●</div>
+      <div class="kid"><span class="emoji">☀️</span> light ●</div>
+      <div class="kid"><span class="emoji">🎤</span> sound ●</div>
+      <div class="kid"><span class="emoji">🤸</span> motion ●</div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:5mm;align-items:flex-start">
+      <div class="kid">● my eyes <span class="emoji">👀</span></div>
+      <div class="kid">● my balance <span class="emoji">🧘</span></div>
+      <div class="kid">● my skin <span class="emoji">✋</span></div>
+      <div class="kid">● my ears <span class="emoji">👂</span></div>
+    </div>
+  </div>
+
+  <h3>✉️ Which way does the message travel?</h3>
+  <p>For each message, draw an arrow: <b>→</b> to the computer, or <b>←</b> to the micro:bit.</p>
+  <table>
+    <tr><th style="width:30%">micro:bit</th><th style="width:40%;text-align:center">the message</th><th style="width:30%">computer</th></tr>
+    <tr><td class="write"></td><td class="mono" style="text-align:center;vertical-align:middle">TEMP:22</td><td></td></tr>
+    <tr><td class="write"></td><td class="kid" style="text-align:center;vertical-align:middle">“Show a heart ❤️”</td><td></td></tr>
+    <tr><td class="write"></td><td class="mono" style="text-align:center;vertical-align:middle">SOUND:35</td><td></td></tr>
+    <tr><td class="write"></td><td class="kid" style="text-align:center;vertical-align:middle">“Play a melody 🎵”</td><td></td></tr>
+  </table>
+
+  <h3>🤔 What do you think?</h3>
+  <p class="kid">Name another thing that works without wires: ……………………………………………………</p>
+  <p class="kid">A sense the micro:bit does not have: ………………………………………………………………</p>
+  <div class="tip xp" style="margin-top:2mm"><b>🧑‍🔬 For older kids:</b> switch to <b>EXPERT</b> mode. The <b>Message Log</b> shows the real messages travelling, for example <span class="mono">TEMP:22</span>. How many do you see in one second? ………</div>
+  <div class="foot"><span>Workshop DIY · workshop-diy.org</span><span>Control your micro:bit · 4</span></div>
+</section>
+
+<!-- ================================================================ 5. Sheet 2 -->
+<section class="page">
+  <div class="top"><img src="assets/logo-wdiy.svg" alt=""><span class="tag s1">Session 1 · Sheet 2</span></div>
+  <div class="eyebrow" style="color:var(--blue)">Connecting</div>
+  <h2>I connect</h2>
+  <div class="name"><span>Name:</span><span>Team:</span></div>
+
+  <div class="tip kid" style="font-size:12.5pt">🔗 The right program is already on your board. Tick each step!</div>
+
+  <h3>✅ The steps</h3>
+  <table>
+    <tr><td style="width:10mm"><span class="chk"></span></td><td class="kid">I turn on the micro:bit. It shows a <b>cross</b>.</td></tr>
+    <tr><td><span class="chk"></span></td><td class="kid">I open <b>Chrome</b> or <b>Edge</b> at <span class="mono" style="font-size:10.5pt">abourdim.github.io/bit-playground</span></td></tr>
+    <tr><td><span class="chk"></span></td><td class="kid">I click <span class="ab go">🔗 Connect</span></td></tr>
+    <tr><td><span class="chk"></span></td><td class="kid">In the list, I pick <b>my</b> board: <span class="mono" style="font-size:10.5pt">BBC micro:bit [ </span><span style="display:inline-block;width:26mm;border-bottom:1.5px dashed var(--soft)"></span><span class="mono" style="font-size:10.5pt"> ]</span></td></tr>
+    <tr><td><span class="chk"></span></td><td class="kid">The board shows a <b>tick</b>, and the screen says <b style="color:#16a34a">CONNECTED</b>.</td></tr>
+  </table>
+
+  <h3>🖍️ Colour what the board shows</h3>
+  <div class="grid2" style="text-align:center">
+    <div class="box"><p class="kid">Before: ready to connect</p><div class="g5 md"></div></div>
+    <div class="box"><p class="kid">After: connected!</p><div class="g5 md"></div></div>
+  </div>
+
+  <h3>🆘 If it doesn't work</h3>
+  <table>
+    <tr><th style="width:45%">What I see</th><th>What I do</th></tr>
+    <tr><td class="kid">The Connect button does nothing</td><td>I check that I am using Chrome or Edge, and that Bluetooth is on.</td></tr>
+    <tr><td class="kid">My board is not in the list</td><td>I check that it shows the cross. I call a grown-up.</td></tr>
+    <tr><td class="kid">The connection drops</td><td>I move closer to the computer. I click Connect again.</td></tr>
+  </table>
+  <div class="foot"><span>Workshop DIY · workshop-diy.org</span><span>Control your micro:bit · 5</span></div>
+</section>
+
+<!-- ================================================================ 6. Sheet 3 -->
+<section class="page">
+  <div class="top"><img src="assets/logo-wdiy.svg" alt=""><span class="tag s1">Session 1 · Sheet 3</span></div>
+  <div class="eyebrow" style="color:var(--purple)">🎛️ Controls tab</div>
+  <h2>I control the lights</h2>
+  <div class="name"><span>Name:</span><span>Team:</span></div>
+
+  <h3 style="margin-top:2mm">💬 Mission 1 · A message</h3>
+  <p class="kid">In <b>Show a message</b>, I type, then click <span class="ab go">📨 Send</span>. It scrolls across the lights.</p>
+  <p class="kid">My message: ……………………………………………………… &nbsp; It scrolled <span class="chk"></span></p>
+  <p class="kid">Does a longer message take longer? I time it: 3 letters ……… s, 10 letters ……… s</p>
+
+  <h3>🎨 Mission 2 · I draw on the LEDs</h3>
+  <p>First on paper: colour the squares. Then copy your drawing into <b>Draw on LEDs</b> and click <span class="ab">Send</span>.</p>
+  <div class="grid3" style="text-align:center">
+    <div><div class="g5"></div><p class="kid" style="margin-top:2mm">My drawing 1</p></div>
+    <div><div class="g5"></div><p class="kid" style="margin-top:2mm">My drawing 2</p></div>
+    <div><div class="g5"></div><p class="kid" style="margin-top:2mm">My drawing 3</p></div>
+  </div>
+  <p style="margin-top:2mm">Also try the <b>Quick shapes</b> <span class="ab">❤️ Heart</span> <span class="ab">😊 Smile</span> <span class="ab">✔️ Tick</span> and <b>Show icons</b>. My favourite icon: ……………</p>
+
+  <h3>🎵 Mission 3 · Sounds</h3>
+  <p>In <b>Make sounds</b>, listen to each button and rank them from lowest (1) to highest (3).</p>
+  <table>
+    <tr><th>Low beep</th><th>Beep</th><th>High beep</th><th>Melody</th></tr>
+    <tr><td class="write"></td><td class="write"></td><td class="write"></td><td class="kid" style="vertical-align:middle">I liked it: <span class="chk"></span></td></tr>
+  </table>
+  <div class="tip xp" style="margin-top:3mm"><b>🧑‍🔬 For older kids:</b> in <b>EXPERT</b> mode, a <b>Frequency</b> slider sets the buzzer pitch, from 100 to 2000 Hz. What is the lowest note you can still hear? ……… Hz</div>
+  <div class="foot"><span>Workshop DIY · workshop-diy.org</span><span>Control your micro:bit · 6</span></div>
+</section>
+
+<!-- ================================================================ 7. Sheet 4 -->
+<section class="page">
+  <div class="top"><img src="assets/logo-wdiy.svg" alt=""><span class="tag s1">Session 1 · Sheet 4</span></div>
+  <div class="eyebrow" style="color:var(--orange)">👀 Sensors tab</div>
+  <h2>Buttons and touch</h2>
+  <div class="name"><span>Name:</span><span>Team:</span></div>
+
+  <div class="tip kid" style="font-size:12.5pt">👆 The micro:bit has inputs: <b>2 buttons</b>, <b>3 gold pins</b> (P0, P1, P2) and a <b>logo</b> that feels your finger. In the Sensors tab, each card lights up when you touch them.</div>
+
+  <h3>🔎 I try each input</h3>
+  <table>
+    <tr><th style="width:32%">The input</th><th>How I do it</th><th style="width:20mm">It works</th></tr>
+    <tr><td class="kid">Button A</td><td>I press the left button.</td><td><span class="chk"></span></td></tr>
+    <tr><td class="kid">Button B</td><td>I press the right button.</td><td><span class="chk"></span></td></tr>
+    <tr><td class="kid">Logo</td><td>I put a finger on the gold logo, above the lights.</td><td><span class="chk"></span></td></tr>
+    <tr><td class="kid">Touch P0</td><td>I touch <b>GND</b> with one hand and <b>P0</b> with the other.</td><td><span class="chk"></span></td></tr>
+    <tr><td class="kid">Touch P1 and P2</td><td>The same, with P1 then P2.</td><td><span class="chk"></span></td></tr>
+  </table>
+
+  <h3>🧑‍🤝‍🧑 The human chain</h3>
+  <p class="kid">One child touches <b>GND</b>, another touches <b>P0</b>. They hold hands… and Touch P0 lights up! A tiny current flows through you.</p>
+  <p class="kid">How many children in our longest chain that works? ……… &nbsp; And if we let go? ……………………</p>
+
+  <h3>⚡ The reflex game</h3>
+  <p class="kid">Your neighbour says “A!” or “B!”. You press as fast as you can. They watch the screen: does the right button light up?</p>
+  <table>
+    <tr><th>Try</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr>
+    <tr><td class="kid">Right button ✓ or ✗</td><td class="write"></td><td></td><td></td><td></td><td></td></tr>
+  </table>
+  <div class="foot"><span>Workshop DIY · workshop-diy.org</span><span>Control your micro:bit · 7</span></div>
+</section>
+
+<!-- ================================================================ 8. Sheet 5 -->
+<section class="page">
+  <div class="top"><img src="assets/logo-wdiy.svg" alt=""><span class="tag s2">Session 2 · Sheet 5</span></div>
+  <div class="eyebrow" style="color:var(--blue)">👀 Sensors tab</div>
+  <h2>My measurements</h2>
+  <div class="name"><span>Name:</span><span>Team:</span></div>
+
+  <div class="tip kid" style="font-size:12.5pt">🔢 The micro:bit turns the world into <b>numbers</b>, 10 times a second. Light and sound go from <b>0</b> to <b>255</b>. Temperature is in <b>degrees</b>.</div>
+
+  <h3>🎯 I guess, then I measure</h3>
+  <table>
+    <tr><th style="width:44%">The experiment</th><th style="width:20%">The sensor</th><th>I guess</th><th>We measure</th></tr>
+    <tr><td class="kid">The micro:bit lies on the table</td><td>Temperature</td><td></td><td></td></tr>
+    <tr><td class="kid">I hold it in my hand for 1 minute</td><td>Temperature</td><td></td><td></td></tr>
+    <tr><td class="kid">The light in the classroom</td><td>Light</td><td></td><td></td></tr>
+    <tr><td class="kid">I cover the lights with my hand</td><td>Light</td><td></td><td></td></tr>
+    <tr><td class="kid">The whole class is silent</td><td>Sound</td><td></td><td></td></tr>
+    <tr><td class="kid">I clap my hands</td><td>Sound</td><td></td><td></td></tr>
+    <tr><td class="kid">It lies flat, then I shake it</td><td>Motion</td><td></td><td></td></tr>
+  </table>
+
+  <h3>⚙️ Calibration: the starting point</h3>
+  <p>At the bottom of the Sensors tab, <b>Calibration</b> tells the micro:bit what is “normal” in your room.</p>
+  <table>
+    <tr><td style="width:10mm"><span class="chk"></span></td><td><b>Sound Baseline:</b> when the class is quiet, click <b>Set Ambient</b>.</td></tr>
+    <tr><td><span class="chk"></span></td><td><b>Light Baseline:</b> with the normal light, click <b>Set Ambient</b>.</td></tr>
+    <tr><td><span class="chk"></span></td><td><b>Accelerometer:</b> lay the board flat, click <b>Set Level</b>.</td></tr>
+  </table>
+  <p class="kid" style="margin-top:3mm">The silence of our class is ……… . We will use it in the big challenge!</p>
+  <div class="foot"><span>Workshop DIY · workshop-diy.org</span><span>Control your micro:bit · 8</span></div>
+</section>
+
+<!-- ================================================================ 9. Sheet 6 -->
+<section class="page">
+  <div class="top"><img src="assets/logo-wdiy.svg" alt=""><span class="tag s2">Session 2 · Sheet 6</span></div>
+  <div class="eyebrow" style="color:var(--green)">👀 Sensors tab · Compass</div>
+  <h2>The compass</h2>
+  <div class="name"><span>Name:</span><span>Team:</span></div>
+
+  <div class="tip kid" style="font-size:12.5pt">🧭 The micro:bit feels the Earth's <b>magnetic field</b>, like a compass. But first, it needs <b>calibrating</b>.</div>
+
+  <h3>🎮 Step 1 · The fill-the-screen game</h3>
+  <p class="kid">In <b>Compass Calibration</b>, click <b>Calibrate</b>. The micro:bit asks you to tilt the board in every direction, until <b>all the lights</b> are on.</p>
+  <p class="kid">I filled the screen <span class="chk"></span> &nbsp; It took me about ……… seconds.</p>
+
+  <h3>🧭 Step 2 · The compass rose</h3>
+  <div style="display:flex;gap:8mm;align-items:center">
+    <svg viewBox="0 0 200 200" style="width:54mm;flex:none">
+      <circle cx="100" cy="100" r="92" fill="#f4f8ff" stroke="#1d2552" stroke-width="3"/>
+      <path d="M100 18 L112 100 L100 182 L88 100 Z" fill="#c4d9f2"/><path d="M18 100 L100 88 L182 100 L100 112 Z" fill="#c4d9f2"/>
+      <path d="M100 18 L112 100 L88 100 Z" fill="#ef4444"/>
+      <text x="100" y="14" text-anchor="middle" font-family="Baloo Bhaijaan 2" font-weight="800" font-size="20" fill="#1d2552">N</text>
+      <rect x="166" y="88" width="30" height="24" rx="4" fill="#fff" stroke="#5e6a90" stroke-dasharray="4 3"/>
+      <rect x="85" y="176" width="30" height="24" rx="4" fill="#fff" stroke="#5e6a90" stroke-dasharray="4 3"/>
+      <rect x="4" y="88" width="30" height="24" rx="4" fill="#fff" stroke="#5e6a90" stroke-dasharray="4 3"/>
+    </svg>
+    <div class="kid">Write <b>E</b> (east), <b>S</b> (south) and <b>W</b> (west) in the boxes.<br><br>The compass gives a number from <b>0 to 360</b>.<br>North is <b>0</b>. East is ……… ,<br>south ……… , west ……… .</div>
+  </div>
+
+  <h3>📐 Step 3 · I aim and measure</h3>
+  <p>Lay the board flat and turn it towards each object. Write down the <b>Compass</b> number.</p>
+  <table>
+    <tr><th style="width:45%">I aim at…</th><th>The compass says</th><th>Is it more N, E, S or W?</th></tr>
+    <tr><td class="kid">the door</td><td class="write"></td><td></td></tr>
+    <tr><td class="kid">the window</td><td class="write"></td><td></td></tr>
+    <tr><td class="kid">the board</td><td class="write"></td><td></td></tr>
+  </table>
+  <div class="tip warn" style="margin-top:3mm"><b>⚠️ Careful:</b> iron objects, magnets and computers fool the compass. Move away a little to measure.</div>
+  <div class="foot"><span>Workshop DIY · workshop-diy.org</span><span>Control your micro:bit · 9</span></div>
+</section>
+
+<!-- ================================================================ 10. Sheet 7 -->
+<section class="page">
+  <div class="top"><img src="assets/logo-wdiy.svg" alt=""><span class="tag s2">Session 2 · Sheet 7</span></div>
+  <div class="eyebrow" style="color:var(--purple)">📈 Graph tab</div>
+  <h2>I read a graph</h2>
+  <div class="name"><span>Name:</span><span>Team:</span></div>
+
+  <div class="tip kid" style="font-size:12.5pt">📈 On a graph, <b>time</b> moves to the right, and the higher the line <b>climbs</b>, the bigger the value.</div>
+
+  <h3>🔍 A team recorded the sound. Read their graph!</h3>
+  <svg viewBox="0 0 560 230" style="width:100%;height:auto;direction:ltr">
+    <rect x="40" y="10" width="510" height="190" rx="10" fill="#0b1226"/>
+    <g stroke="#1e293b" stroke-width="1.5"><line x1="40" x2="550" y1="48" y2="48"/><line x1="40" x2="550" y1="86" y2="86"/><line x1="40" x2="550" y1="124" y2="124"/><line x1="40" x2="550" y1="162" y2="162"/></g>
+    <path d="M40 180 L80 178 L90 179 L100 182 L130 178 L140 60 L150 120 L160 170 L190 179 L230 176 L240 112 L250 150 L260 176 L300 178 L340 177 L360 30 L370 100 L380 168 L420 179 L450 176 L460 140 L470 165 L480 178 L550 178" fill="none" stroke="#a855f7" stroke-width="4" stroke-linejoin="round"/>
+    <g font-family="JetBrains Mono" font-size="12" fill="#1d2552"><text x="34" y="204" text-anchor="end">0</text><text x="34" y="52" text-anchor="end">200</text><text x="34" y="128" text-anchor="end">100</text>
+      <text x="40" y="220">0 s</text><text x="142" y="220">2 s</text><text x="244" y="220">4 s</text><text x="346" y="220">6 s</text><text x="448" y="220">8 s</text><text x="520" y="220">10 s</text></g>
+    <text x="60" y="30" font-family="Inter" font-weight="800" font-size="13" fill="#d8b4fe">● Sound</text>
+  </svg>
+  <p class="kid">How many times did they clap? ……… &nbsp; At about which second was the loudest sound? ……… s</p>
+  <p class="kid">It was worth about: ……… &nbsp; The softest clap was worth about: ………</p>
+
+  <h3>✋ My turn</h3>
+  <p>Tick only <b>Sound</b> above the graph. Clap 3 times, louder and louder, then click <span class="ab">⏸ Pause</span>. Draw what you see:</p>
+  <div class="chart" style="height:28mm"></div>
+
+  <h3>📊 Kinds of graphs</h3>
+  <p>Try the <b>Line</b>, <b>Bar</b>, <b>Scatter</b>, <b>Area</b> and <b>Realtime</b> buttons. The one I read best: ……………………</p>
+  <div class="tip xp"><b>🧑‍🔬 For older kids:</b> <b>Note</b> adds a label on the graph, <b>PNG</b> saves it as a picture and <b>CSV</b> as a table to open in a spreadsheet.</div>
+  <div class="foot"><span>Workshop DIY · workshop-diy.org</span><span>Control your micro:bit · 10</span></div>
+</section>
+
+<!-- ================================================================ 11. Sheet 8 -->
+<section class="page">
+  <div class="top"><img src="assets/logo-wdiy.svg" alt=""><span class="tag s2">Session 2 · Sheet 8</span></div>
+  <div class="eyebrow" style="color:var(--orange)">📈 Graph tab · Record</div>
+  <h2>Little scientist</h2>
+  <div class="name"><span>Name:</span><span>Team:</span></div>
+
+  <div class="tip kid" style="font-size:12.5pt">🔬 A scientist asks a <b>question</b>, makes a <b>hypothesis</b>, <b>measures</b>, then <b>concludes</b>. Your turn!</div>
+
+  <h3>❓ The question</h3>
+  <p class="kid">If I keep the micro:bit in my closed hands, does its temperature go up? By how much, in 2 minutes?</p>
+  <h3>💭 My hypothesis</h3>
+  <p class="kid">I think it will <span class="chk"></span> go up <span class="chk"></span> go down <span class="chk"></span> stay the same, by ……… degrees.</p>
+
+  <h3>📏 The measurement</h3>
+  <p>Tick <b>Temp</b> only, click <span class="ab">⏺ Record</span>, and close your hands around the board. Every 30 seconds, your teammate reads the temperature.</p>
+  <table>
+    <tr><th>Time</th><th>0 s</th><th>30 s</th><th>1 min</th><th>1 min 30</th><th>2 min</th></tr>
+    <tr><td class="kid">Temperature (°C)</td><td class="write"></td><td></td><td></td><td></td><td></td></tr>
+  </table>
+  <p style="margin-top:2mm">Then click <b>Stop Rec</b> and <span class="ab">▶ Replay</span>: the graph plays your experiment again.</p>
+
+  <h3>✏️ I draw my curve</h3>
+  <svg viewBox="0 0 520 170" style="width:100%;height:auto;direction:ltr">
+    <g stroke="#c4d9f2" stroke-width="1.5"><line x1="60" x2="510" y1="20" y2="20"/><line x1="60" x2="510" y1="55" y2="55"/><line x1="60" x2="510" y1="90" y2="90"/><line x1="60" x2="510" y1="125" y2="125"/>
+      <line x1="60" x2="60" y1="10" y2="140"/><line x1="172" x2="172" y1="10" y2="140"/><line x1="285" x2="285" y1="10" y2="140"/><line x1="397" x2="397" y1="10" y2="140"/><line x1="510" x2="510" y1="10" y2="140"/></g>
+    <line x1="60" x2="510" y1="140" y2="140" stroke="#1d2552" stroke-width="2.5"/><line x1="60" x2="60" y1="8" y2="140" stroke="#1d2552" stroke-width="2.5"/>
+    <g font-family="JetBrains Mono" font-size="13" fill="#1d2552"><text x="60" y="160" text-anchor="middle">0 s</text><text x="172" y="160" text-anchor="middle">30 s</text><text x="285" y="160" text-anchor="middle">1 min</text><text x="397" y="160" text-anchor="middle">1 min 30</text><text x="500" y="160" text-anchor="middle">2 min</text>
+      <text x="8" y="18">°C</text></g>
+  </svg>
+  <h3>✅ My conclusion</h3>
+  <p class="kid">The temperature ……………………… by ……… degrees. My hypothesis was <span class="chk"></span> right <span class="chk"></span> wrong.</p>
+  <div class="tip xp"><b>🧑‍🔬 For older kids:</b> do the experiment again with light (hand on, then off). Export as <b>CSV</b> and draw the curve in a spreadsheet.</div>
+  <div class="foot"><span>Workshop DIY · workshop-diy.org</span><span>Control your micro:bit · 11</span></div>
+</section>
+
+<!-- ================================================================ 12. Sheet 9 -->
+<section class="page">
+  <div class="top"><img src="assets/logo-wdiy.svg" alt=""><span class="tag s3">Session 3 · Sheet 9</span></div>
+  <div class="eyebrow" style="color:var(--purple)">⚙️ Motors tab</div>
+  <h2>The motors</h2>
+  <div class="name"><span>Name:</span><span>Team:</span></div>
+
+  <div class="tip kid" style="font-size:12.5pt">⚙️ A <b>servo motor</b> does not spin forever: it goes to an exact <b>angle</b>, from <b>0°</b> to <b>180°</b>, and stays there. Choose the angle with the slider, then click <b>Move</b>. <b>OFF</b> lets it go.</div>
+  <p style="margin-top:2mm">No servo? Also open the <b>3D</b> tab and pick <b>🦾 Robot Arm</b>: the arm moves with your sliders!</p>
+
+  <h3>📐 Draw the needle for each angle</h3>
+  <div class="grid3" style="text-align:center" id="gauges"></div>
+  <p class="kid" style="margin-top:2mm">0° and 180° are ……………………… . 90° is ……………………… .</p>
+
+  <h3>🤖 The missions</h3>
+  <table>
+    <tr><td style="width:10mm"><span class="chk"></span></td><td><b>The windscreen wiper:</b> move Servo 1 from 0° to 180° and back, 3 times.</td></tr>
+    <tr><td><span class="chk"></span></td><td><b>The waving arm:</b> with the Robot Arm, raise the arm (Servo 2), then turn it (Servo 1).</td></tr>
+    <tr><td><span class="chk"></span></td><td><b>The clock:</b> find the angle that looks like 3 o'clock, then 9 o'clock. My angles: ……… and ……… </td></tr>
+  </table>
+  <div class="tip xp" style="margin-top:3mm"><b>🧑‍🔬 For older kids:</b> in <b>EXPERT</b> mode, <b>Trim</b> corrects a slightly crooked servo. You can also see which pin it is plugged into: P1 or P2.</div>
+  <div class="foot"><span>Workshop DIY · workshop-diy.org</span><span>Control your micro:bit · 12</span></div>
+</section>
+
+<!-- ================================================================ 13. Sheet 10 -->
+<section class="page">
+  <div class="top"><img src="assets/logo-wdiy.svg" alt=""><span class="tag s3">Session 3 · Sheet 10</span></div>
+  <div class="eyebrow" style="color:var(--blue)">🎮 GamePad tab</div>
+  <h2>The gamepad</h2>
+  <div class="name"><span>Name:</span><span>Team:</span></div>
+
+  <div class="tip kid" style="font-size:12.5pt">🎮 Each arrow of the gamepad (<b>D-PAD CONTROLLER</b>) shows up on the micro:bit. The big red <b>FIRE</b> button makes an explosion of lights!</div>
+
+  <h3>🧑‍✈️ The human maze</h3>
+  <p class="kid">The <b>pilot</b> sits at the computer. The <b>robot</b> holds the micro:bit and moves on the grid (drawn on the floor, or with a counter on this sheet). The robot only does what the arrow shows: one square at a time. It must not touch the grey squares!</p>
+  <div style="display:flex;gap:8mm;align-items:flex-start;margin-top:2mm">
+    <div class="maze" id="maze"></div>
+    <div style="flex:1">
+      <p class="kid">Write the arrows of your path:</p>
+      <div style="border-bottom:1.5px dashed var(--soft);height:10mm"></div>
+      <div style="border-bottom:1.5px dashed var(--soft);height:10mm"></div>
+      <div style="border-bottom:1.5px dashed var(--soft);height:10mm"></div>
+      <p class="kid" style="margin-top:3mm">Number of arrows: ……… <br>Shortest in the class: ………</p>
+      <p class="kid">At the finish, press <b>FIRE</b> 🎆</p>
+    </div>
+  </div>
+  <p class="kid" style="margin-top:3mm">🔄 <b>Swap roles:</b> the robot becomes the pilot. Draw your own maze on the back, with grey squares, and challenge the other team!</p>
+
+  <h3>🧠 The arrow code</h3>
+  <p class="kid">The pilot sends 4 arrows, one after the other (then 6, for champions!). Their teammate only watches the micro:bit, then writes the code. Each right arrow scores a point!</p>
+  <table>
+    <tr><th style="width:22%">Round</th><th>1st arrow</th><th>2nd</th><th>3rd</th><th>4th</th><th style="width:18%">Points</th></tr>
+    <tr><td class="kid">1</td><td class="write"></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td class="kid">2</td><td class="write"></td><td></td><td></td><td></td><td></td></tr>
+  </table>
+  <div class="foot"><span>Workshop DIY · workshop-diy.org</span><span>Control your micro:bit · 13</span></div>
+</section>
+
+<!-- ================================================================ 14. Sheet 11 -->
+<section class="page">
+  <div class="top"><img src="assets/logo-wdiy.svg" alt=""><span class="tag s3">Session 3 · Sheet 11</span></div>
+  <div class="eyebrow" style="color:var(--pink)">🎲 3D tab</div>
+  <h2>3D robots</h2>
+  <div class="name"><span>Name:</span><span>Team:</span></div>
+
+  <div class="tip kid" style="font-size:12.5pt">🎲 In the 3D tab, pick a model from the list. With <b>Live Sync</b> on, it obeys your real micro:bit. Drag with the mouse to turn around it.</div>
+
+  <table style="margin-top:3mm">
+    <tr><th style="width:32%">The model</th><th>The mission</th><th style="width:18mm">Done</th></tr>
+    <tr><td class="kid">🎲 micro:bit V2</td><td>Tilt the board, press A and B, send a heart: does the twin do the same?</td><td><span class="chk"></span></td></tr>
+    <tr><td class="kid">🚗 Robot Buggy</td><td>Tilt the board to <b>steer the wheels</b>. In Motors, Servo 1 sets the <b>speed</b> (over 90°: forward). Turn on the <b>headlights</b> with button A… or by covering the lights!</td><td><span class="chk"></span></td></tr>
+    <tr><td class="kid">🦾 Robot Arm</td><td>In Motors: Servo 1 turns the base, Servo 2 moves the arm. Make it touch the ground.</td><td><span class="chk"></span></td></tr>
+    <tr><td class="kid">🎯 Balance Game</td><td>Tilt the board to roll the ball onto the target. Targets reached: ………</td><td><span class="chk"></span></td></tr>
+    <tr><td class="kid">🌦️ Weather Station</td><td>Warm the board, cover the light, make some noise: what changes on the station? ……………………………</td><td><span class="chk"></span></td></tr>
+  </table>
+
+  <h3>🏆 My favourite model</h3>
+  <p class="kid">It is ………………………… because ……………………………………………………………</p>
+  <p class="kid">If I could invent a 3D model, it would be: ……………………………………………………</p>
+  <div class="box" style="flex:1;margin-top:2mm;max-height:72mm"><p class="kid" style="margin:0">✏️ I draw it, with arrows to what moves. Next to each arrow, I write the sensor or button that makes it move.</p></div>
+  <div class="foot"><span>Workshop DIY · workshop-diy.org</span><span>Control your micro:bit · 14</span></div>
+</section>
+
+<!-- ================================================================ 15. Sheet 12 -->
+<section class="page">
+  <div class="top"><img src="assets/logo-wdiy.svg" alt=""><span class="tag s3">Session 3 · Sheet 12</span></div>
+  <div class="eyebrow" style="color:var(--green)">✨ More tab</div>
+  <h2>Even more!</h2>
+  <div class="name"><span>Name:</span><span>Team:</span></div>
+
+  <div class="tip kid" style="font-size:12pt">✨ In <b>Fun Controls</b>, each control does something on the micro:bit. Guess first, then try!</div>
+
+  <table style="margin-top:3mm">
+    <tr><th style="width:28%">The control</th><th>I guess what the board does</th><th>What it really does</th></tr>
+    <tr><td class="kid">🔘 “Press me!” button</td><td class="write"></td><td></td></tr>
+    <tr><td class="kid">⏻ Switch</td><td class="write"></td><td></td></tr>
+    <tr><td class="kid">🎚️ Slider</td><td class="write"></td><td></td></tr>
+    <tr><td class="kid">🔢 Keypad</td><td class="write"></td><td></td></tr>
+    <tr><td class="kid">🕹️ Joystick</td><td class="write"></td><td></td></tr>
+  </table>
+  <h3>🎚️ The slider gauge</h3>
+  <p>Set the <b>Slider</b> to each value, look at the micro:bit and colour the lights that are on.</p>
+  <div style="display:flex;justify-content:space-between;text-align:center">
+    <div><div class="g5 md"></div><p class="kid" style="margin:1mm 0 0">0</p></div>
+    <div><div class="g5 md"></div><p class="kid" style="margin:1mm 0 0">25</p></div>
+    <div><div class="g5 md"></div><p class="kid" style="margin:1mm 0 0">50</p></div>
+    <div><div class="g5 md"></div><p class="kid" style="margin:1mm 0 0">75</p></div>
+    <div><div class="g5 md"></div><p class="kid" style="margin:1mm 0 0">100</p></div>
+  </div>
+  <p class="kid" style="margin-top:2mm">It looks like: <span class="chk"></span> a fuel gauge <span class="chk"></span> a thermometer <span class="chk"></span> other: ……………</p>
+
+  <div class="tip xp" style="margin-top:2mm"><b>🧑‍🔬 For older kids · EXPERT mode</b><br>
+  <span class="chk"></span>The <b>🔧 Bench</b> tab appears: you send “raw” commands there. Try <span class="mono">PING</span>: the board answers <span class="mono">PONG</span>.<br>
+  <span class="chk"></span>In More, <b>Audio, Time &amp; Random</b> has a buzzer, a timer and a random draw.<br>
+  <span class="chk"></span>In your own MakeCode program, the line <span class="mono">serial.writeLine("GRAPH:Score:" + score)</span> adds a new curve to the Graph tab (examples in <b>MakeCode Examples</b>).</div>
+  <div class="foot"><span>Workshop DIY · workshop-diy.org</span><span>Control your micro:bit · 15</span></div>
+</section>
+
+<!-- ================================================================ 16. Sheet 13 -->
+<section class="page">
+  <div class="top"><img src="assets/logo-wdiy.svg" alt=""><span class="tag s3">Session 3 · Sheet 13</span></div>
+  <div class="eyebrow" style="color:var(--green)">Your turn!</div>
+  <h2>The big challenge</h2>
+  <div class="name"><span>Name:</span><span>Team:</span></div>
+  <p>Each challenge you win earns a star ★. The team with the most stars wins!</p>
+
+  <div class="grid3" style="margin-top:2mm">
+    <div class="box" style="text-align:center"><div class="emoji" style="font-size:22pt">💬</div><h3 style="margin:1mm 0">The secret message</h3><p class="kid" style="font-size:11.5pt">Send your first name. Your neighbour must read it on the board, without looking at the screen.</p><p style="font-size:18pt;margin:0">☆</p></div>
+    <div class="box" style="text-align:center"><div class="emoji" style="font-size:22pt">🎨</div><h3 style="margin:1mm 0">The artist</h3><p class="kid" style="font-size:11.5pt">Draw an animal with the 25 lights. The others guess which one!</p><p style="font-size:18pt;margin:0">☆</p></div>
+    <div class="box" style="text-align:center"><div class="emoji" style="font-size:22pt">🥁</div><h3 style="margin:1mm 0">The drummer</h3><p class="kid" style="font-size:11.5pt">In Graph, make <b>three sound peaks</b> of the same height.</p><p style="font-size:18pt;margin:0">☆</p></div>
+    <div class="box" style="text-align:center"><div class="emoji" style="font-size:22pt">🤫</div><h3 style="margin:1mm 0">Golden silence</h3><p class="kid" style="font-size:11.5pt">The whole team keeps the sound at the class's silence level (sheet 5) for 10 seconds.</p><p style="font-size:18pt;margin:0">☆</p></div>
+    <div class="box" style="text-align:center"><div class="emoji" style="font-size:22pt">🎯</div><h3 style="margin:1mm 0">The tightrope walker</h3><p class="kid" style="font-size:11.5pt">In Balance Game, roll the ball onto 3 targets in a row.</p><p style="font-size:18pt;margin:0">☆</p></div>
+    <div class="box" style="text-align:center"><div class="emoji" style="font-size:22pt">🧭</div><h3 style="margin:1mm 0">The explorer</h3><p class="kid" style="font-size:11.5pt">Find an object in the room that is due north, within 10.</p><p style="font-size:18pt;margin:0">☆</p></div>
+  </div>
+
+  <h3>💬 What I learned</h3>
+  <p class="kid">The micro:bit talks to the computer with …………………… .</p>
+  <p class="kid">Sensors turn light and sound into …………………… .</p>
+  <p class="kid">Sound goes from 0 (silence) to …………… (very loud).</p>
+  <p class="kid">A servo motor turns from 0° to …………… .</p>
+  <p class="kid">What I liked best: ……………………………………………………………………………</p>
+  <div class="foot"><span>Workshop DIY · workshop-diy.org</span><span>Control your micro:bit · 16</span></div>
+</section>
+
+<!-- ================================================================ 17. Certificate -->
+<section class="page">
+  <div class="cert">
+    <img src="assets/logo-wdiy.svg" alt="Workshop DIY" style="height:30mm">
+    <div class="eyebrow" style="color:var(--green);margin-top:8mm">micro:bit V2 workshop · Control your micro:bit</div>
+    <h2>Certificate</h2>
+    <p class="kid" style="font-size:18pt;margin-top:4mm">micro:bit pilot</p>
+    <p class="kid" style="font-size:13pt;margin-top:8mm">is awarded to</p>
+    <div class="line"></div>
+    <p class="kid" style="font-size:13pt;max-width:140mm">who controlled a micro:bit without wires, by Bluetooth, measured heat, light, sound and north, drew graphs, and made motors and robots move.</p>
+    <div style="display:flex;gap:6mm;align-items:center;margin:8mm 0 6mm;font-size:11pt" class="kid">
+      <span><span class="emoji">🌱</span> Session 1 <span class="chk"></span></span><span><span class="emoji">🔬</span> Session 2 <span class="chk"></span></span><span><span class="emoji">🤖</span> Session 3 <span class="chk"></span></span>
+    </div>
+    <div style="display:flex;gap:8mm;align-items:center;margin:0 0 6mm">
+      <img src="assets/robot-calm.svg" alt="" style="height:16mm"><div class="g5 lit sm" data-img="HEART"></div><img src="assets/robot-wow.svg" alt="" style="height:16mm"><div class="g5 lit sm" data-img="SMILE"></div><img src="assets/robot-loud.svg" alt="" style="height:16mm">
+    </div>
+    <div style="display:flex;gap:20mm;width:80%;justify-content:space-between;font:700 11pt var(--kid)">
+      <div style="flex:1;border-top:2px solid var(--soft);padding-top:2mm">Date</div>
+      <div style="flex:1;border-top:2px solid var(--soft);padding-top:2mm">Animator</div>
+    </div>
+    <p style="margin-top:8mm;color:var(--soft);font-size:10pt">workshop-diy.org</p>
+  </div>
+</section>
+
+<script>
+// 25 cells in every 5x5 screen; data-img lights a picture
+const IMG={HEART:['.#.#.','#####','#####','.###.','..#..'],SMILE:['.....','.#.#.','.....','#...#','.###.']};
+document.querySelectorAll('.g5').forEach(g=>{ const rows=IMG[g.dataset.img]; for(let i=0;i<25;i++){ const c=document.createElement('i'); if(rows && rows[Math.floor(i/5)][i%5]==='#') c.className='on'; g.appendChild(c); } });
+// servo gauges to draw in (sheet 9)
+const GL=document.documentElement.dataset.angle||'angle';
+const G=document.getElementById('gauges');
+if(G) [0,45,90,135,180,null].forEach(a=>{ G.insertAdjacentHTML('beforeend',`<div><svg viewBox="0 0 160 95" style="width:46mm;direction:ltr"><path d="M10 85 A70 70 0 0 1 150 85" fill="none" stroke="#c4d9f2" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="80" cy="85" r="7" fill="#1d2552"/><g font-family="JetBrains Mono" font-size="11" fill="#5e6a90"><text x="2" y="95">0°</text><text x="72" y="10">90°</text><text x="134" y="95">180°</text></g></svg>
+  <p class="kid" style="margin:0">${a===null?GL+' : ………':a+'°'}</p></div>`); });
+// maze (sheet 10): R = robot start, S = star, # = grey wall
+const M=['R..#..','.#.#.#','.#...#','..##..','#.....','..#.#S'];
+const mz=document.getElementById('maze');
+if(mz) M.join('').split('').forEach(c=>{ const i=document.createElement('i'); if(c==='#') i.className='w'; if(c==='R') i.textContent='🤖'; if(c==='S') i.textContent='⭐'; mz.appendChild(i); });
+</script>
+</body>
+</html>
